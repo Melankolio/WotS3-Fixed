@@ -1,4 +1,4 @@
-<p align="center"><img src="../assets/header.png" alt="Way of the Samurai 3 - Fixed" width="640"></p>
+<p align="center"><img src="../assets/header.png" alt="WotS3 Fixed" width="640"></p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.fr.md">Français</a> · <b>Deutsch</b> · <a href="README.ja.md">日本語</a></p>
 
