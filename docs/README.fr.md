@@ -90,7 +90,7 @@ Ferme le jeu, puis double-clique sur `Uninstall.bat` dans le dossier `WotS3_Fixe
 
 ### Image
 
-- **(Nouveau)** Écrans plus larges que le 16:9 : le décor remplit tout l'écran, le HUD va vers les bords, les menus et les textes ne sont pas étirés.
+- **(Nouveau)** Expérimental : écrans plus larges que le 16:9 (21:9, 32:9). Le décor remplit tout l'écran, le HUD va vers les bords, et ces résolutions sont toujours dans la liste, même sur un écran 16:9. Les cinématiques et les menus du jeu n'ont pas été conçus pour ce format : les menus restent au centre, et les cinématiques peuvent montrer sur les bords des choses qui devaient rester cachées. Pour l'image prévue, choisissez une résolution 16:9.
 - Les bords des ombres du jeu ne fourmillent plus. **(Nouveau)** Finesse des ombres au choix.
 - **(Nouveau)** Échelle de rendu de 50 à 200 % : image plus fine ou jeu plus rapide. 100 % par défaut.
 - L'image était un peu floue dans toutes les définitions autres que 720p. Elle est maintenant nette.

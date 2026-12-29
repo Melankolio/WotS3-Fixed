@@ -80,7 +80,7 @@ Fifteen defects are described with their addresses in [Sound](../3-program/audio
 |---|---|---|---|---|---|
 | Picture slightly blurred at any resolution other than 720p | half a pixel written for 1280×720 | `DoF.fx` | use the size of the real picture | Game | yes |
 | Ground blurred when seen at a low angle | no anisotropic filtering | `0x7E64B9`, `0x96846C` | set the filter and its maximum | Game | yes |
-| Stretched picture on screens wider than 16:9 | 16:9 is assumed everywhere | `0x66B270`, `0x411BF0`, `0x7E6E80` | widen the camera, keep the interface in proportion | Game | yes |
+| Stretched picture on screens wider than 16:9 | 16:9 is assumed everywhere | `0x66B270`, `0x411BF0`, `0x7E6E80` | widen the camera, keep the interface in proportion; cutscenes and menus were not designed for it | Game | experimental |
 | Squares around flames and other glowing effects in fog | fog is added to effects that are themselves added | `0x7C36CF`, `0x7FB63B`, `0x7FD907` | black fog for these effects | Game | no |
 | Wrong blur through rain, smoke and blood | transparent panels write their own distance over the one of the scenery | depth of field target | mask the second target for them | Game | no |
 | White flashes on the black figures when the hero dies | the reflection map of blades is still added | `0x7FF4BB`, `0x5BE610`, `0x5C1660` | no reflection during this sequence | Game | no |

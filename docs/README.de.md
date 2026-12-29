@@ -90,7 +90,7 @@ Beende das Spiel und doppelklicke im Ordner `WotS3_Fixed` auf `Uninstall.bat`: D
 
 ### Bild
 
-- **(Neu)** Bildschirme breiter als 16:9: Die Umgebung füllt den ganzen Bildschirm, das HUD rückt an die Ränder, Menüs und Texte werden nicht verzerrt.
+- **(Neu)** Experimentell: Bildschirme breiter als 16:9 (21:9, 32:9). Die Umgebung füllt den ganzen Bildschirm, das HUD rückt an die Ränder, und diese Auflösungen stehen immer in der Liste, auch auf einem 16:9-Bildschirm. Die Zwischensequenzen und Menüs des Spiels wurden nicht für dieses Format entworfen: Die Menüs bleiben in der Mitte, und in Zwischensequenzen können an den Rändern Dinge zu sehen sein, die verborgen bleiben sollten. Für das vorgesehene Bild eine 16:9-Auflösung wählen.
 - Die Ränder der Spielschatten flimmern nicht mehr. **(Neu)** Schattenqualität wählbar.
 - **(Neu)** Renderskalierung von 50 bis 200 %: feineres Bild oder schnelleres Spiel. Standard ist 100 %.
 - Das Bild war in jeder anderen Auflösung als 720p leicht unscharf. Jetzt ist es scharf.

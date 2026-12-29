@@ -104,7 +104,7 @@ The meaning of the other settings and the INI file are described in [settings-an
 
 Defect of the original. Level: **Read in code**, **confirmed in game**.
 
-The game takes the list of resolutions from the graphics card without a filter, so wide modes can be chosen. The picture is then simply stretched:
+The game takes the list of resolutions from the graphics card, then keeps a single mode per width: the one closest to the shape of the screen (`0x6542E4` to `0x6546A8`). On a 21:9 screen the wide modes can therefore be chosen, but on a 16:9 screen 3840×1620 is dropped in favour of 3840×2160. When a wide mode is used, the picture is simply stretched:
 
 | Screen | Distortion in the original | Horizontal angle needed for the original height |
 |---|---|---|
@@ -120,7 +120,9 @@ Principle of the correction for screens wider than 16:9, with `k` the screen rat
 3. leave full-screen passes and fades at full width;
 4. apply the inverse of step 2 to the mouse pointer, and to points of the scene that are projected into the frame.
 
-This is fixed in WotS3 Fixed: the scenery fills the whole screen, menus and text keep their shape, and the HUD windows can move to the edges.
+WotS3 Fixed does this: the scenery fills the whole screen, menus and text keep their shape, and the HUD windows can move to the edges. Modes of 2.2:1 and wider are always listed, one per height, even on a 16:9 screen.
+
+**This format is experimental.** The cutscenes and menus of the game were not designed for it. Menus stay in the central 16:9 frame, and cutscenes may show things at the edges that were meant to stay hidden, because they were framed for 16:9. Use a 16:9 resolution for the intended picture.
 
 ## Resolution and render scale
 
@@ -128,7 +130,7 @@ Level: **Read in code**.
 
 | Address | Role |
 |---|---|
-| `[0x975CD8] + 0x204` | list of display modes, 12 bytes each |
+| `[0x975CD8] + 0x204` | list of display modes, 24 bytes each |
 | `0x509980` | applies a new mode from the settings menu |
 | `0x508CE0` | full screen or window |
 | `0x5BA4A0` | recreates the scene targets after a change |
@@ -199,7 +201,7 @@ Level: **Read in code**.
 
 | Defect | Cause | Level | WotS3 Fixed |
 |---|---|---|---|
-| Stretched picture on wide screens | 16:9 assumed everywhere | Game | fixed |
+| Stretched picture on wide screens | 16:9 assumed everywhere | Game | fixed, experimental |
 | Accented letters too small and too high | they were added to the atlas in another drawing, with another baseline | Game | fixed |
 | Dark vertical lines beside large letters | no empty column between glyphs, black transparent pixels | Game | fixed |
 | Stray lines and a small dark square on the title screen | edges of the title images | Game | fixed |

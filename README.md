@@ -90,7 +90,7 @@ Close the game, then double-click `Uninstall.bat` in the `WotS3_Fixed` folder: y
 
 ### Image
 
-- **(New)** Screens wider than 16:9: the scenery fills the whole screen, the HUD moves to the edges, and menus and text are not stretched.
+- **(New)** Experimental: screens wider than 16:9 (21:9, 32:9). The scenery fills the whole screen, the HUD moves to the edges, and these resolutions are always in the list, even on a 16:9 screen. The cutscenes and menus of the game were not designed for this format: menus stay in the centre, and cutscenes may show things at the edges that were meant to stay hidden. For the intended picture, choose a 16:9 resolution.
 - The edges of the game's own shadows no longer crawl. **(New)** Shadow quality can be chosen.
 - **(New)** Render scale from 50 to 200%: finer image or faster game. 100% by default.
 - The picture was slightly blurred at any resolution other than 720p. It is now sharp.

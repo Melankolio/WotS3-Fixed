@@ -73,7 +73,7 @@ These keys are read by the patched program only. They are in a section named `[P
 | `ImageSharpness` | sharpness, 0 to 3 |
 | `RenderScale` | render scale, in per cent |
 | `HudScale` | size of the HUD, in per cent |
-| `Widescreen`, `WidescreenHud` | screens wider than 16:9 |
+| `Widescreen`, `WidescreenHud` | screens wider than 16:9 (experimental) |
 | `MouseSensitivity` | speed of the mouse, in per cent |
 | `SkipIntro` | skips the logos and videos |
 | `RunInBackground` | keeps running when another window is in front |
