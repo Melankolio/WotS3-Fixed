@@ -2,25 +2,43 @@
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.fr.md">Français</a> · <b>Deutsch</b> · <a href="README.ja.md">日本語</a></p>
 
-# WotS3 Fixed
+# WotS3 Fixed & WotS3+ Fixed
 
-*Ein Fix von Melankolio.*
+*Zwei Fixes von Melankolio.*
 
-**Inoffizieller Fix für Way of the Samurai 3 (PC, Steam)**
+**Inoffizielle Fixes für Way of the Samurai 3 (PC, Steam)**
 
-Er behebt die Fehler der PC-Version, stellt wieder her, was auf der PS3 funktionierte, und fügt einige Einstellungen hinzu. Geschichte, Inhalt und Stimmung des Spiels bleiben unverändert.
+Zwei Versionen zur Auswahl. Beide beheben die Fehler der PC-Version, stellen wieder her, was auf der PS3 funktionierte, und fügen einige Einstellungen hinzu. **WotS3+ Fixed** bringt außerdem die Inhalte von Samurai Dou 3 Plus, das nur in Japan für die PS3 erschien.
 
-## Download
+## Wähle deine Version
 
-Lade **`WotS3_Fixed_1.00.zip`** aus der [neuesten Version](https://github.com/Melankolio/WotS3-Fixed/releases/latest) herunter und entpacke die Datei.
+| | WotS3 Fixed | WotS3+ Fixed |
+|---|---|---|
+| **Was es ist** | Das Originalspiel, repariert. Geschichte, Inhalt und Stimmung bleiben unverändert. | Alles aus WotS3 Fixed und dazu [die Inhalte von Plus](#die-inhalte-von-plus-nur-wots3-fixed), ins Deutsche, Englische und Französische übersetzt. |
+| **Was du brauchst** | Das Steam-Spiel | Das Steam-Spiel und [dein eigenes Disc-Abbild von Plus](#das-disc-abbild-für-wots3-fixed) |
+| **Freier Speicher** | 500 MB | 2,5 GB |
+| **Download 1.00** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.00/WotS3_Fixed_1.00_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.00/WotS3_Fixed_1.00_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.00/WotS3%2B_Fixed_1.00_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.00/WotS3%2B_Fixed_1.00_linux64.zip) |
+
+Alle Pakete brauchen einen 64-Bit-PC. Installiere immer nur eine der beiden Versionen.
+
+## Das Disc-Abbild für WotS3+ Fixed
+
+WotS3+ Fixed enthält das Spiel Plus nicht: Es nimmt die Inhalte aus einem Disc-Abbild (.iso) deines eigenen Exemplars von Samurai Dou 3 Plus. Nötig ist die japanische PS3-Disc **BLJS50009, Version 1.00**, entschlüsselt. Das Installationsprogramm prüft das Abbild und lehnt jedes andere ab. Diese Seite sagt nicht, wo es zu finden ist.
 
 ## Installation
 
-1. Voraussetzung ist das Steam-Spiel ohne andere Mods. Im Zweifel in Steam: Rechtsklick auf das Spiel > Eigenschaften > Installierte Dateien > Dateien auf Fehler überprüfen.
-2. Lege den Ordner `WotS3_Fixed` in den Spielordner, neben `WayOfTheSamurai3.exe`.
-3. Beende das Spiel und doppelklicke im Ordner `WotS3_Fixed` auf `Install.bat`.
+1. Voraussetzung ist das Steam-Spiel ohne andere Mods. Ist die andere Version installiert, [entferne sie](#entfernen-oder-version-wechseln) zuerst. Im Zweifel in Steam: Rechtsklick auf das Spiel > Eigenschaften > Installierte Dateien > Dateien auf Fehler überprüfen.
+2. Entpacke das Paket und lege den Ordner `WotS3_Fixed` oder `WotS3+_Fixed` in den Spielordner, neben `WayOfTheSamurai3.exe`. So findest du den Spielordner in Steam: Rechtsklick auf das Spiel > Verwalten > Lokale Dateien durchsuchen.
+3. Nur für WotS3+ Fixed: Lege dein Disc-Abbild in den Ordner `WotS3+_Fixed`.
+4. Beende das Spiel, dann:
+   - **Windows**: Doppelklicke in diesem Ordner auf `Install.bat`.
+   - **Linux**: Öffne ein Terminal in diesem Ordner und gib `bash Install.sh` ein. Wechsle auf dem Steam Deck zuerst in den Desktopmodus.
 
-Ist eine Datei nicht im Originalzustand, meldet `Install.bat` das und lässt das Spiel unverändert. Die Meldungen sind auf Englisch.
+Die Installation von WotS3+ Fixed dauert bis zu drei Minuten. Ist eine Datei oder das Disc-Abbild nicht richtig, meldet das Installationsprogramm das auf Englisch und lässt das Spiel unverändert. Es wird nichts heruntergeladen.
+
+Unter Windows kann ein Virenscanner einen Fehlalarm auslösen, weil das Programm des Spiels verändert wird.
+
+Linux: Du brauchst ein 64-Bit-System (x86_64) ab 2022 und für WotS3+ Fixed Python 3. Auf dem Steam Deck ist es schon vorhanden. Die Installation wurde unter Linux getestet, das Spiel selbst nicht: Deshalb ist sie experimentell.
 
 ## Erster Start
 
@@ -30,13 +48,27 @@ Falls du die horizontale Kamera auf „Invertiert“ gestellt hattest, um den Fe
 
 ## Spielstände
 
-Spielstände des Steam-Spiels funktionieren. Spielstände mit Inhalten aus Way of the Samurai 3 Plus können das Spiel abstürzen lassen.
+Spielstände des Steam-Spiels funktionieren mit beiden Versionen. Behalte eine Kopie davon, bevor du WotS3+ Fixed spielst: Ein Spielstand, der mit Inhalten aus Plus gespeichert wurde, kann das Originalspiel und WotS3 Fixed abstürzen lassen.
 
-## Entfernen
+## Entfernen oder Version wechseln
 
-Beende das Spiel und doppelklicke im Ordner `WotS3_Fixed` auf `Uninstall.bat`: Deine Originaldateien kommen zurück. Spielstände und Einstellungen bleiben erhalten.
+Beende das Spiel. Unter Windows doppelklickst du im Ordner der installierten Version auf `Uninstall.bat`. Unter Linux öffnest du ein Terminal in diesem Ordner und gibst `bash Uninstall.sh` ein. Deine Originaldateien kommen zurück. Spielstände und Einstellungen bleiben erhalten. Danach kannst du die andere Version installieren.
 
-## Was 1.00 behebt und hinzufügt
+## Die Inhalte von Plus (nur WotS3+ Fixed)
+
+- 40 Waffenteile, die es im Spiel zu kaufen oder zu finden gibt.
+- Sechzehn Accessoires und drei Gegenstände: Öl, Schleifstein und ein Heilmittel, das die maximale Vitalität auf 1000 zurücksetzt.
+- Osei, Itsuse, die Prinzessin und Sensei können deine Ehefrau werden, mit eigenen Gesprächen.
+- Mehr Belohnungen am Spielende. Die 12 Accessoires, die es für das PC-Spiel als kostenpflichtigen Inhalt gibt, werden nicht vergeben.
+- Ein fünfter Schwierigkeitsgrad zum Freischalten, „Sehr hart“.
+- Ab Stufe 50 kann der Schmied eine Waffe unverwüstlich machen.
+- Neue Kleidung und eine Heldin mit eigener Stimme.
+- Geheime Kostüme für die Begleiterinnen, zum Freischalten.
+- Alles ist ins Deutsche, Englische und Französische übersetzt, mit den Begriffen der offiziellen Version. Der japanische Text ist das Original.
+- **(Neu)** Eine Liste der Erfolge im Spiel: die 50 von Steam und 10 für Plus, mit einer Meldung auf dem Bildschirm. Die 10 für Plus gibt es nicht auf Steam: Das Spiel speichert sie in einem ungenutzten Teil von System.dat, neben deinen Spielständen.
+- Das Logo von Plus auf dem Titelbildschirm, beim Laden und im Pausemenü.
+
+## Was 1.00 behebt und hinzufügt (beide Versionen)
 
 **(PS3)** = funktioniert wieder wie auf der PS3.   **(Neu)** = gab es im Originalspiel nicht.
 
@@ -57,12 +89,14 @@ Beende das Spiel und doppelklicke im Ordner `WotS3_Fixed` auf `Uninstall.bat`: D
 - Behoben: Absturz bei der Namenseingabe eines neuen Spiels.
 - Behoben: seltener Absturz beim Aufbruch zu einem Schlachtfeld.
 - Behoben: seltener Absturz auf dem Titelbild.
+- Behoben: Absturz, wenn Windows dem Spiel kurz die Anzeige entzieht (Aufwachen des Bildschirms, manchmal `Alt-Tab`).
 - `Alt-Tab` während einer Szene bringt sie nicht mehr durcheinander.
 - **(Neu)** Das Spiel kann bis zu 4 GB Speicher statt 2 nutzen.
 
 ### Flüssigkeit
 
 - **(Neu)** Bildrate nach Wahl: 30, 60, 90, 120, 150, 180, 210 oder 240, bei normaler Spielgeschwindigkeit. Standard ist 60. Ist der Wert zu hoch für deinen Bildschirm, nimmt das Spiel den nächstniedrigeren. V-Sync ist immer aktiv. Unter 30 läuft das Spiel langsamer, wie zuvor.
+- Das Spiel belegt keinen ganzen Prozessorkern mehr, nur um auf das nächste Bild zu warten: weniger Wärme und Lärm.
 - **(PS3)** Kein Ruckeln mehr bei jeder neuen Beleuchtung: Die Effekte werden einmal vorbereitet und behalten.
 
 ### Steuerung und Kamera
@@ -99,15 +133,26 @@ Beende das Spiel und doppelklicke im Ordner `WotS3_Fixed` auf `Uninstall.bat`: D
 - **(Neu)** Bildschärfe: Aus, Leicht, Mittel oder Stark. Standardmäßig aus.
 - **(Neu)** Die Tiefenunschärfe lässt sich im Menü abschalten.
 
-## Was die Patches enthalten
+## Was die Pakete enthalten
 
-Die Patches im Ordner `patches` enthalten nur die Unterschiede zu deinen eigenen Dateien. Sie sind nicht als Text lesbar. Deshalb beschreibt der Ordner `changes` sie im Klartext, auf Englisch: geänderte Dateien, Adressen im Programm, Grafikcode, Musikschleifen, übersetzte Sätze.
+Die Patches enthalten die Unterschiede zu deinen eigenen Dateien. Ohne das Steam-Spiel sind sie nutzlos. Einige überarbeitete Bilder sind ganz oder fast ganz enthalten: die Schriftart, das Titelbild und Bilder der Menüs. In WotS3+ Fixed stammen das Logo von Plus sowie die 60 Bilder und japanischen Texte der Erfolgsliste aus Plus.
 
-Ohne das Originalspiel sind sie nutzlos. Nur das Bild der Schriftart ist vollständig enthalten, weil ihre Buchstaben neu gezeichnet wurden.
+Die Patches sind nicht als Text lesbar. Deshalb beschreibt der Ordner `changes` sie im Klartext, auf Englisch. Auch das Installationsprogramm von WotS3+ Fixed ist lesbar: `tool/WotS3Plus.cs` unter Windows, `tool/WotS3Plus.py` unter Linux.
 
-Xdelta 3 von Joshua MacDonald wendet die Patches an. Die Lizenz liegt im Ordner `tool`.
+## Für Neugierige
+
+Die [technische Dokumentation](technical/README.md) auf Englisch erklärt, wie das Spiel und seine Engine funktionieren, samt den Werkzeugen, mit denen sie untersucht wurden.
 
 ## Hinweise
 
 - Die Patches funktionieren nur mit deiner eigenen Steam-Kopie des Spiels.
-- Inoffizieller Fan-Fix. Way of the Samurai 3 ist eine Marke der jeweiligen Inhaber.
+
+## Rechte, Lizenzen und Dank
+
+- Way of the Samurai 3 und Way of the Samurai 3 Plus gehören ihren Rechteinhabern: **©Spike Chunsoft Co., Ltd. Developed by ACQUIRE Corp. All Rights Reserved.** PC-Version von Ghostlight Ltd. Diese Patches sind inoffiziell und wurden von diesen Firmen weder erstellt noch genehmigt.
+- Meine eigene Arbeit darf frei verwendet, verändert und geteilt werden, solange Melankolio genannt wird: MIT-Lizenz für den Code, CC BY 4.0 für die Texte. Das gilt nicht für das, was aus dem Spiel stammt. Einzelheiten auf Englisch: [Rechte und Lizenzen](../LICENSES.md).
+- [Xdelta 3](https://github.com/jmacd/xdelta) 3.3.0 von Joshua MacDonald wendet die Patches an: Apache-Lizenz 2.0.
+- [libsndfile](https://github.com/libsndfile/libsndfile) 1.2.2 von Erik de Castro Lopo und anderen wandelt in WotS3+ Fixed die Stimmen der Heldin um: LGPL 2.1. Darin enthalten sind mpg123 und LAME (LGPL) sowie FLAC, Ogg, Opus und Vorbis (BSD).
+- Zwei der Änderungen gegen den Absturz bei der Namenseingabe stammen aus [wardite](https://github.com/nathan-baggs/wardite) von Nathan Baggs: Boost Software License 1.0. Vielen Dank dafür.
+- Die Lizenzen von Xdelta 3 und libsndfile liegen im Ordner `tool` der Pakete.
+- Diese Patches entstanden mit technischer Unterstützung durch Claude, die KI von Anthropic.

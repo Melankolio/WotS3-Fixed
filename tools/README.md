@@ -77,3 +77,7 @@ See [.sx scripts](../docs/technical/7-scripts/scripts-sx.md), [NPC scripts](../d
 | `pitchcmp.py` | measures the difference of pitch between two sounds |
 
 See [Audio](../docs/technical/3-program/audio.md).
+
+## Licence
+
+MIT License: you may reuse, change and share these tools, as long as you keep the credit to Melankolio. See [rights and licences](../LICENSES.md).

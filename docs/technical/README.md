@@ -126,9 +126,9 @@ The extended PS3 version, what failed, and what is still unknown.
 
 ## Rules for reuse
 
-- You may use these notes for your own work. A link back is welcome.
+- You may reuse, change and share these notes, as long as you credit Melankolio: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [rights and licences](../../LICENSES.md).
 - Do not publish files of the game. Publish differences.
 
-Way of the Samurai 3 belongs to its owners. This documentation is unofficial.
+Way of the Samurai 3 belongs to its rights holders: ©Spike Chunsoft Co., Ltd. Developed by ACQUIRE Corp. All Rights Reserved. PC version by Ghostlight Ltd. This documentation is unofficial.
 
 Found a mistake? Please open an issue, with the address and how you checked.
