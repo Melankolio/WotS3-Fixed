@@ -54,6 +54,10 @@ Spielstände des Steam-Spiels funktionieren mit beiden Versionen. Behalte eine K
 
 Beende das Spiel. Unter Windows doppelklickst du im Ordner der installierten Version auf `Uninstall.bat`. Unter Linux öffnest du ein Terminal in diesem Ordner und gibst `bash Uninstall.sh` ein. Deine Originaldateien kommen zurück. Spielstände und Einstellungen bleiben erhalten. Danach kannst du die andere Version installieren.
 
+## Ein Problem melden
+
+Sieh zuerst bei den [bekannten Problemen](https://github.com/Melankolio/WotS3-Fixed/issues/1) nach und [öffne dann eine Meldung](https://github.com/Melankolio/WotS3-Fixed/issues/new/choose). Ein kurzes Formular auf Englisch fragt nach dem Nötigen. Du kannst auf Deutsch antworten. Du brauchst ein kostenloses GitHub-Konto.
+
 ## Die Inhalte von Plus (nur WotS3+ Fixed)
 
 - 40 Waffenteile, die es im Spiel zu kaufen oder zu finden gibt.

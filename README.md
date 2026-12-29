@@ -54,6 +54,10 @@ Saves from the Steam game work with both versions. Keep a copy of them before yo
 
 Close the game. On Windows, double-click `Uninstall.bat` in the folder of the installed version. On Linux, open a terminal in that folder and type `bash Uninstall.sh`. Your original files come back. Your saves and settings are kept. You can then install the other version.
 
+## Report a problem
+
+Look at the [known problems](https://github.com/Melankolio/WotS3-Fixed/issues/1) first, then [open a report](https://github.com/Melankolio/WotS3-Fixed/issues/new/choose). A short form asks for what is needed. You can write in English, French, German or Japanese. You need a free GitHub account.
+
 ## The content of Plus (WotS3+ Fixed only)
 
 - 40 weapon parts, sold or found in the game.

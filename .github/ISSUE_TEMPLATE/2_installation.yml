@@ -1,0 +1,63 @@
+name: Installation problem
+description: The patch does not install, does not come off, or the game does not start after the installation
+title: "[Installation] "
+labels: ["installation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English, French, German or Japanese.
+        Tu peux écrire en français. · Du kannst auf Deutsch schreiben. · 日本語でも大丈夫です。
+
+        If the installer says that a file is not the original one: remove any other mod, then in Steam, right-click the game > Properties > Installed Files > Verify integrity of game files, and try again.
+  - type: dropdown
+    id: package
+    attributes:
+      label: The file you downloaded
+      options:
+        - WotS3_Fixed_1.00_win64.zip
+        - WotS3_Fixed_1.00_linux64.zip
+        - WotS3+_Fixed_1.00_win64.zip
+        - WotS3+_Fixed_1.00_linux64.zip
+    validations:
+      required: true
+  - type: dropdown
+    id: step
+    attributes:
+      label: When does it go wrong?
+      options:
+        - During the installation
+        - The game does not start after the installation
+        - During the removal
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      placeholder: Windows 11, Steam Deck, Ubuntu 24.04...
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: The message on screen
+      description: Copy all the text of the window, or drag a screenshot here. The text can show folder names of your PC, so remove your user name if you like.
+    validations:
+      required: true
+  - type: dropdown
+    id: image
+    attributes:
+      label: "WotS3+ Fixed only: what kind of disc image do you have?"
+      description: The installer needs a complete, decrypted .iso of the Japanese disc BLJS50009. Please do not send it, and do not link to it.
+      options:
+        - A decrypted .iso, copied from the disc
+        - An encrypted .iso
+        - A folder of files, not an .iso
+        - An .iso that I made from a folder of files
+        - I don't know
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Another mod installed before, an antivirus warning, a game folder in an unusual place...

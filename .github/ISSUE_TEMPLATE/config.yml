@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Known problems and what is not tested yet
+    url: https://github.com/Melankolio/WotS3-Fixed/issues/1
+    about: Please look here first. Your problem may already have an answer.
+  - name: Installation help
+    url: https://github.com/Melankolio/WotS3-Fixed#installation
+    about: How to install, remove or change version, in English, French, German and Japanese.

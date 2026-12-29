@@ -54,6 +54,10 @@ Steam版のセーブデータは、どちらのバージョンでもそのまま
 
 ゲームを終了します。Windowsでは、入れたバージョンのフォルダー内の `Uninstall.bat` をダブルクリックします。Linuxでは、そのフォルダーでターミナルを開き、`bash Uninstall.sh` と入力します。元のファイルに戻ります。セーブデータと設定は残ります。その後、もう一方のバージョンを入れられます。
 
+## 不具合の報告
+
+まず[既知の不具合](https://github.com/Melankolio/WotS3-Fixed/issues/1)（英語）を確認し、見つからなければ[報告を送って](https://github.com/Melankolio/WotS3-Fixed/issues/new/choose)ください。英語の短いフォームに沿って記入します。日本語で書いてかまいません。GitHubの無料アカウントが必要です。
+
 ## Plusの追加要素（WotS3+ Fixed のみ）
 
 - 武器のパーツ40種。店で買うか、ゲーム内で手に入ります。

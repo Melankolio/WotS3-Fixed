@@ -1,0 +1,48 @@
+name: Mistake in a text
+description: Translation, spelling, or text that does not fit on screen
+title: "[Text] "
+labels: ["text"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English, French, German or Japanese.
+        Tu peux écrire en français. · Du kannst auf Deutsch schreiben. · 日本語でも大丈夫です。
+  - type: dropdown
+    id: version
+    attributes:
+      label: Your version
+      options:
+        - WotS3 Fixed 1.00
+        - WotS3+ Fixed 1.00
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language of the game
+      options:
+        - English
+        - French
+        - German
+        - Japanese
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: The text as you see it
+      description: Copy it, or drag a screenshot here.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What should it say?
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      placeholder: Menu, name of the character, event...
+    validations:
+      required: true

@@ -1,0 +1,113 @@
+name: Problem in the game
+description: Crash, sound, picture, slowness, controls, or something that does not work as it should
+title: "[Game] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English, French, German or Japanese.
+        Tu peux écrire en français. · Du kannst auf Deutsch schreiben. · 日本語でも大丈夫です。
+
+        One problem per report, please. Look at the [known problems](https://github.com/Melankolio/WotS3-Fixed/issues/1) first.
+  - type: dropdown
+    id: version
+    attributes:
+      label: Your version
+      options:
+        - WotS3 Fixed 1.00
+        - WotS3+ Fixed 1.00
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Your system
+      options:
+        - Windows 11
+        - Windows 10
+        - Steam Deck
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - Crash or freeze
+        - Sound, music or voices
+        - Picture
+        - Slowness or stutter
+        - Controls, camera or mouse
+        - Menus or settings
+        - Fights, characters or story
+        - Content of Plus
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: And what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: Where does it happen, and how can I see it too?
+      description: The place, the time of day, the event or the menu, then what you did just before.
+      placeholder: |
+        1. In Amana, at night, in front of the shop
+        2. I talk to the merchant
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: often
+    attributes:
+      label: How often?
+      options:
+        - Every time
+        - Sometimes
+        - Only once so far
+    validations:
+      required: true
+  - type: dropdown
+    id: original
+    attributes:
+      label: Is it the same in the original PC game, without the patch?
+      description: No need to remove the patch to check. "I don't know" is fine.
+      options:
+        - I don't know
+        - Yes, the original game does it too
+        - No, only with the patch
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: Graphics card, screen and frame rate
+      description: Useful for the picture, slowness and crashes.
+      placeholder: RTX 3060, 2560x1440 at 144 Hz, game set to 120
+  - type: textarea
+    id: files
+    attributes:
+      label: Screenshots and files
+      description: |
+        Drag your files here.
+        - **Crash**: the newest `WayOfTheSamurai3_<date>.dmp` file of the game folder, in a .zip. It can hold folder names of your PC, so your user name may be in it.
+        - **Picture, slowness or settings**: `WayOfTheSamurai3.ini`, from the game folder, in a .zip.
+
+        Please do not send files of the game or of the disc, or links to them.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I use the Steam game, without any other mod.
+          required: true
+        - label: I looked at the known problems.
+          required: true
