@@ -85,7 +85,7 @@ Do **not** put files back with QuickBMS: rebuild the archive, as explained in [R
 
 ## Small scripts worth writing
 
-Each of these is under a hundred lines and was used every day.
+Each of these was used every day. Mine are in the [`tools`](../../../tools/README.md) folder, with a page that says what each one does.
 
 | Script | What it does |
 |---|---|
