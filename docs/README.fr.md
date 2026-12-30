@@ -26,6 +26,8 @@ Tous les paquets demandent un PC 64 bits. N'installe qu'une version à la fois.
 
 Chaque personnage et chaque tenue a maintenant sa propre ombre, les personnages débloqués que tu joues gardent tous leurs détails, et un plantage rare pendant les vidéos est corrigé.
 
+**[Images de comparaison, 1.00 et 1.01](https://imgur.com/a/wots3-wots3-fixed-v1-00-vs-v1-01-3TPuIvj)**
+
 Si tu as déjà la 1.00, la petite mise à jour suffit. Pour WotS3+ Fixed, tu n'as plus besoin de l'image disque. Tes sauvegardes et tes réglages sont gardés.
 
 1. Extrais la mise à jour, puis mets le dossier `WotS3_Fixed_Update` ou `WotS3+_Fixed_Update` dans le dossier du jeu, à côté de `WayOfTheSamurai3.exe`. Laisse le dossier du correctif à sa place.
