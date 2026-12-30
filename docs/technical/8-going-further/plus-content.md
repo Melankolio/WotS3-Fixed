@@ -111,6 +111,12 @@ Osei, Itsuse, Princess Araragi and Sensei can become companions and be married. 
 - Princess Araragi can be asked to attract or to keep away bad luck. This changes the chance of meetings through a script variable.
 - One more small story, about Wakahiko, is in the scripts.
 
+### Keeping a wife in New Game+
+
+The scripts of Osei, Itsuse and Princess Araragi read parameters 254, 255 and 256: the meeting arranged by the matchmaker. A new game after an ending (`0x41CA80`) clears the parameters and then keeps the partner who lives at home. With her parameter at 0, the script plays lines of amnesia and never offers to follow.
+
+The PS3 program puts these three values back (function `0x742a0`). WotS3+ Fixed does the same since 1.02: at the end of `0x41CA80`, and at the end of the loading of a save (`0x41C51B`), which repairs a save already affected. **Confirmed in game** with the Princess; for Osei and Itsuse, only the value was checked.
+
 How companions work is described in [NPCs and companions](../6-gameplay/npcs-and-companions.md).
 
 ## Heroes and hidden outfits

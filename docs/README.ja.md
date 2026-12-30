@@ -17,23 +17,26 @@
 | **内容** | 元のゲームを修正したもの。物語、内容、雰囲気は変わりません。 | WotS3 Fixed の内容すべてと、[Plusの追加要素](#plusの追加要素wots3-fixed-のみ)。英語、フランス語、ドイツ語にも翻訳済みです。 |
 | **必要なもの** | Steam版のゲーム | Steam版のゲームと、[お手持ちのPlusのディスクイメージ](#wots3-fixed-に必要なディスクイメージ) |
 | **空き容量** | 500MB | 2.5GB |
-| **1.01 をダウンロード** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_win64.zip)<br>[Linux・Steam Deck（実験的）](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.01/WotS3%2B_Fixed_1.01_win64.zip)<br>[Linux・Steam Deck（実験的）](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.01/WotS3%2B_Fixed_1.01_linux64.zip) |
-| **小さなアップデート（1.00 をお使いの方）** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_update_win64.zip)<br>[Linux・Steam Deck（実験的）](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_update_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.01/WotS3%2B_Fixed_1.01_update_win64.zip)<br>[Linux・Steam Deck（実験的）](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.01/WotS3%2B_Fixed_1.01_update_linux64.zip) |
+| **Version** | 1.01 | 1.02 |
+| **ダウンロード** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_win64.zip)<br>[Linux・Steam Deck（実験的）](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.02/WotS3%2B_Fixed_1.02_win64.zip)<br>[Linux・Steam Deck（実験的）](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.02/WotS3%2B_Fixed_1.02_linux64.zip) |
+| **直前のバージョンからの小さなアップデート** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_update_win64.zip)<br>[Linux・Steam Deck（実験的）](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_update_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.02/WotS3%2B_Fixed_1.02_update_win64.zip)<br>[Linux・Steam Deck（実験的）](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.02/WotS3%2B_Fixed_1.02_update_linux64.zip) |
 
 どのパッケージも64ビットのPCが必要です。一度に入れられるのは、どちらか1つだけです。
 
-## 1.01 の新しい内容と、1.00 からのアップデート
+## 1.02（WotS3+ Fixed）の新しい内容とアップデート方法
 
-すべてのキャラクターと衣装が、それぞれの形の影を落とすようになりました。使用可能になったキャラクターを操作しているときも、モデルが細かいまま表示されます。動画の再生中にまれに起きる強制終了も修正しました。
+WotS3+ Fixed 1.02 では、家で一緒に暮らすおせい、いつせ、姫様が、ニューゲーム+で主人公のことを忘れなくなりました（なぜここにいるのかと尋ね、付いて来なくなっていました）。すでに影響を受けたセーブデータは、読み込むと直ります。
 
-**[1.00 と 1.01 の比較画像](https://imgur.com/a/wots3-wots3-fixed-v1-00-vs-v1-01-3TPuIvj)**
+WotS3 Fixed にはこの不具合がないため、1.01 のままです。1.01 では両バージョンで、すべてのキャラクターと衣装がそれぞれの形の影を落とすようになり、使用可能になったキャラクターを操作しているときもモデルが細かいまま表示され、動画の再生中にまれに起きる強制終了も修正されました（**[1.00 と 1.01 の比較画像](https://imgur.com/a/wots3-wots3-fixed-v1-00-vs-v1-01-3TPuIvj)**）。
 
-すでに 1.00 を入れている場合は、小さなアップデートだけで済みます。WotS3+ Fixed でも、ディスクイメージはもう必要ありません。セーブデータと設定は残ります。
+直前のバージョン（WotS3+ Fixed 1.01、または WotS3 Fixed 1.00）を入れている場合は、小さなアップデートだけで済みます。WotS3+ Fixed でも、ディスクイメージはもう必要ありません。セーブデータと設定は残ります。
+
+WotS3+ Fixed 1.00 の場合は、先に [1.01 のアップデート](https://github.com/Melankolio/WotS3-Fixed/releases/tag/fixed-plus-1.01)を適用してから、1.02 のアップデートを適用してください。
 
 1. アップデートを展開し、`WotS3_Fixed_Update` または `WotS3+_Fixed_Update` フォルダーをゲームフォルダー（`WayOfTheSamurai3.exe` と同じ場所）に置きます。パッチのフォルダーはそのままにしておいてください。
 2. ゲームを終了します。Windowsでは、そのフォルダー内の `Update.bat` をダブルクリックします。Linuxでは、そのフォルダーでターミナルを開き、`bash Update.sh` と入力します。
 
-ファイルが 1.00 のものでない場合は英語で知らせ、何も変更しません。
+ファイルがアップデートの想定するものでない場合は英語で知らせ、何も変更しません。
 
 ## WotS3+ Fixed に必要なディスクイメージ
 

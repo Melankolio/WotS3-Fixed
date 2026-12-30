@@ -15,6 +15,7 @@ body:
     attributes:
       label: Your version
       options:
+        - WotS3+ Fixed 1.02
         - WotS3 Fixed 1.01
         - WotS3+ Fixed 1.01
         - WotS3 Fixed 1.00

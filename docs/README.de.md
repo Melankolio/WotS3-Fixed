@@ -17,23 +17,26 @@ Zwei Versionen zur Auswahl. Beide beheben die Fehler der PC-Version, stellen wie
 | **Was es ist** | Das Originalspiel, repariert. Geschichte, Inhalt und Stimmung bleiben unverändert. | Alles aus WotS3 Fixed und dazu [die Inhalte von Plus](#die-inhalte-von-plus-nur-wots3-fixed), ins Deutsche, Englische und Französische übersetzt. |
 | **Was du brauchst** | Das Steam-Spiel | Das Steam-Spiel und [dein eigenes Disc-Abbild von Plus](#das-disc-abbild-für-wots3-fixed) |
 | **Freier Speicher** | 500 MB | 2,5 GB |
-| **Download 1.01** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.01/WotS3%2B_Fixed_1.01_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.01/WotS3%2B_Fixed_1.01_linux64.zip) |
-| **Kleines Update, wenn du 1.00 schon hast** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_update_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_update_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.01/WotS3%2B_Fixed_1.01_update_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.01/WotS3%2B_Fixed_1.01_update_linux64.zip) |
+| **Version** | 1.01 | 1.02 |
+| **Download** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.02/WotS3%2B_Fixed_1.02_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.02/WotS3%2B_Fixed_1.02_linux64.zip) |
+| **Kleines Update von der vorherigen Version** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_update_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_update_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.02/WotS3%2B_Fixed_1.02_update_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.02/WotS3%2B_Fixed_1.02_update_linux64.zip) |
 
 Alle Pakete brauchen einen 64-Bit-PC. Installiere immer nur eine der beiden Versionen.
 
-## Neu in 1.01 und Update von 1.00
+## Neu in 1.02 (WotS3+ Fixed) und Update
 
-Jede Figur und jede Kleidung wirft jetzt ihren eigenen Schatten, freigeschaltete Figuren, die du spielst, behalten alle Details, und ein seltener Absturz während der Videos ist behoben.
+In WotS3+ Fixed 1.02 vergisst dich Osei, Itsuse oder die Prinzessin, die bei dir wohnt, im New Game+ nicht mehr: Sie fragte, was sie dort tue, und wollte dir nicht mehr folgen. Ein bereits betroffener Spielstand wird beim Laden repariert.
 
-**[Vergleichsbilder, 1.00 und 1.01](https://imgur.com/a/wots3-wots3-fixed-v1-00-vs-v1-01-3TPuIvj)**
+WotS3 Fixed bleibt bei 1.01: Dort gab es diesen Fehler nicht. 1.01 gab in beiden Versionen jeder Figur und jeder Kleidung ihren eigenen Schatten, ließ freigeschalteten Figuren, die du spielst, alle Details und behob einen seltenen Absturz während der Videos (**[Vergleichsbilder, 1.00 und 1.01](https://imgur.com/a/wots3-wots3-fixed-v1-00-vs-v1-01-3TPuIvj)**).
 
-Wenn du 1.00 schon hast, reicht das kleine Update. Für WotS3+ Fixed brauchst du das Disc-Abbild nicht mehr. Spielstände und Einstellungen bleiben erhalten.
+Wenn du die Version direkt davor hast (WotS3+ Fixed 1.01 oder WotS3 Fixed 1.00), reicht das kleine Update. Für WotS3+ Fixed brauchst du das Disc-Abbild nicht mehr. Spielstände und Einstellungen bleiben erhalten.
+
+Mit WotS3+ Fixed 1.00 installierst du zuerst [das Update 1.01](https://github.com/Melankolio/WotS3-Fixed/releases/tag/fixed-plus-1.01) und dann das Update 1.02.
 
 1. Entpacke das Update und lege den Ordner `WotS3_Fixed_Update` oder `WotS3+_Fixed_Update` in den Spielordner, neben `WayOfTheSamurai3.exe`. Lass den Ordner des Patches, wo er ist.
 2. Beende das Spiel. Unter Windows doppelklickst du in diesem Ordner auf `Update.bat`. Unter Linux öffnest du ein Terminal in diesem Ordner und gibst `bash Update.sh` ein.
 
-Sind deine Dateien nicht die von 1.00, meldet das Update das auf Englisch und ändert nichts.
+Sind deine Dateien nicht die, die das Update erwartet, meldet es das auf Englisch und ändert nichts.
 
 ## Das Disc-Abbild für WotS3+ Fixed
 
