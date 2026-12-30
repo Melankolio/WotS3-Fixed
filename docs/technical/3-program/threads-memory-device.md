@@ -147,6 +147,15 @@ A remaining weak point: cube maps used for shadows are emptied by a reset, and a
 
 A return from Alt+Tab in exclusive full screen took about 7 s on my machine. Most of it is the change of display mode and the upload of the textures: the reset alone takes 0.06 to 0.13 s. A borderless window avoids all of it. **Confirmed in game.**
 
+**Films.** The film thread copies each picture into one of two dynamic textures. The function that opens such a texture (`0x7ECE70`) returns 0 when Direct3D refuses, for example while the device is lost, and the game does not test it: it then writes to address 0.
+
+| Address | Role | Level |
+|---|---|---|
+| `0x651D40` | new picture of the film: opens the texture (`0x651E37`), copies (`0x651E60`) | Code |
+| `0x6522B0` | creates the textures and clears them (`0x652583`) | Code |
+
+I saw this crash once, in the opening film, and then caused it on purpose by forcing refusals (**Confirmed in game**). Principle of the fix: when there is no texture or no address, drop that picture. The one before stays on screen and the film goes on. It is fixed in WotS3 Fixed 1.01.
+
 ## Changing the resolution
 
 `0x60DDC0` applies a new mode through `0x60AAF0`, and goes back to the old one if it fails. Each change builds a new display material (`ColorDepthMaterial`, `0x3C4` bytes, `0x60AB72`), stores it in the renderer at `+0x18`, and forgets the old one. See [HUD, resolution and field of view](../4-picture/hud-and-resolution.md#resolution-and-render-scale).
@@ -179,6 +188,7 @@ A stack overflow and an exception thrown on purpose may leave no dump. The messa
 | `0x5F63CF` | rare crash on the title screen | a new sound is put in the shared list (`0x5F677E`, `0x5F6781`) before it is cleared (`0x5F6794`). The main thread reads the list (`0x5F63A0`) without a lock. The cause was deduced from the code | yes | Code |
 | `0x7F6054` | crash after Alt+Tab or a sleeping screen | [lost device](#losing-the-device) | yes | Game |
 | `0x7F2F10`, `0x7E89DC` | stack overflow, same moment | [lost device](#losing-the-device) | yes | Game |
+| memcpy in `msvcr90.dll`, called from `0x651D40` | rare crash during a film | [lost device](#losing-the-device), film texture | yes, since 1.01 | Game |
 | message "XA2FAIL" | the game closes when a sound device is removed | [Sound](audio.md#device-and-threads) | yes | Game |
 
 Two of the changes against the name entry crash come from [wardite](https://github.com/nathan-baggs/wardite), by Nathan Baggs.
@@ -227,6 +237,7 @@ The Steam overlay costs 250 to 580 extra draw calls per frame while it is visibl
 | Symptom | Address | Principle of the fix | In WotS3 Fixed | Level |
 |---|---|---|---|---|
 | Crash after losing the display | `0x7EDA10`, `0x7E89C0` | repeat the reset, no call to itself | fixed | Game |
+| Rare crash during a film | `0x651E37`, `0x651E60`, `0x652583` | drop the picture when the texture cannot be opened | fixed in 1.01 | Game |
 | Voice ahead of the picture after Alt+Tab in a scene | `0x667700` | stop the sound engine while away | fixed | Game |
 | Memory limited to 2 GB | file header | Large Address Aware flag | fixed | Game |
 | Crash of the name entry | `0x4761D3` | clear all the tables | fixed | Game |

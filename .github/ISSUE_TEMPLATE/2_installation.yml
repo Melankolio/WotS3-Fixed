@@ -1,5 +1,5 @@
 name: Installation problem
-description: The patch does not install, does not come off, or the game does not start after the installation
+description: The patch does not install, does not update, does not come off, or the game does not start after the installation
 title: "[Installation] "
 labels: ["installation"]
 body:
@@ -9,12 +9,20 @@ body:
         You can write in English, French, German or Japanese.
         Tu peux écrire en français. · Du kannst auf Deutsch schreiben. · 日本語でも大丈夫です。
 
-        If the installer says that a file is not the original one: remove any other mod, then in Steam, right-click the game > Properties > Installed Files > Verify integrity of game files, and try again.
+        If the installer says that a file is not the original one: remove any other mod, then in Steam, right-click the game > Properties > Installed Files > Verify integrity of game files, and try again. For the update from 1.00 to 1.01, follow the message of the updater instead.
   - type: dropdown
     id: package
     attributes:
       label: The file you downloaded
       options:
+        - WotS3_Fixed_1.01_win64.zip
+        - WotS3_Fixed_1.01_linux64.zip
+        - WotS3+_Fixed_1.01_win64.zip
+        - WotS3+_Fixed_1.01_linux64.zip
+        - WotS3_Fixed_1.01_update_win64.zip
+        - WotS3_Fixed_1.01_update_linux64.zip
+        - WotS3+_Fixed_1.01_update_win64.zip
+        - WotS3+_Fixed_1.01_update_linux64.zip
         - WotS3_Fixed_1.00_win64.zip
         - WotS3_Fixed_1.00_linux64.zip
         - WotS3+_Fixed_1.00_win64.zip
@@ -27,6 +35,7 @@ body:
       label: When does it go wrong?
       options:
         - During the installation
+        - During the update from 1.00 to 1.01
         - The game does not start after the installation
         - During the removal
     validations:

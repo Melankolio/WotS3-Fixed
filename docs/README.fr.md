@@ -17,9 +17,21 @@ Deux versions, au choix. Les deux réparent les défauts de la version PC, réta
 | **Ce que c'est** | Le jeu d'origine, réparé. L'histoire, le contenu et l'ambiance ne changent pas. | Tout WotS3 Fixed, et en plus [le contenu de Plus](#le-contenu-de-plus-wots3-fixed-seulement), traduit en français, en anglais et en allemand. |
 | **Ce qu'il te faut** | Le jeu Steam | Le jeu Steam et [ta propre image disque de Plus](#limage-disque-pour-wots3-fixed) |
 | **Espace libre** | 500 Mo | 2,5 Go |
-| **Télécharger la 1.00** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.00/WotS3_Fixed_1.00_win64.zip)<br>[Linux et Steam Deck (expérimental)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.00/WotS3_Fixed_1.00_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.00/WotS3%2B_Fixed_1.00_win64.zip)<br>[Linux et Steam Deck (expérimental)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.00/WotS3%2B_Fixed_1.00_linux64.zip) |
+| **Télécharger la 1.01** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_win64.zip)<br>[Linux et Steam Deck (expérimental)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.01/WotS3%2B_Fixed_1.01_win64.zip)<br>[Linux et Steam Deck (expérimental)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.01/WotS3%2B_Fixed_1.01_linux64.zip) |
+| **Petite mise à jour, si tu as déjà la 1.00** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_update_win64.zip)<br>[Linux et Steam Deck (expérimental)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_update_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.01/WotS3%2B_Fixed_1.01_update_win64.zip)<br>[Linux et Steam Deck (expérimental)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.01/WotS3%2B_Fixed_1.01_update_linux64.zip) |
 
 Tous les paquets demandent un PC 64 bits. N'installe qu'une version à la fois.
+
+## Nouveau dans la 1.01, et mise à jour depuis la 1.00
+
+Chaque personnage et chaque tenue a maintenant sa propre ombre, les personnages débloqués que tu joues gardent tous leurs détails, et un plantage rare pendant les vidéos est corrigé.
+
+Si tu as déjà la 1.00, la petite mise à jour suffit. Pour WotS3+ Fixed, tu n'as plus besoin de l'image disque. Tes sauvegardes et tes réglages sont gardés.
+
+1. Extrais la mise à jour, puis mets le dossier `WotS3_Fixed_Update` ou `WotS3+_Fixed_Update` dans le dossier du jeu, à côté de `WayOfTheSamurai3.exe`. Laisse le dossier du correctif à sa place.
+2. Ferme le jeu. Sous Windows, double-clique sur `Update.bat` dans ce dossier. Sous Linux, ouvre un terminal dans ce dossier et tape `bash Update.sh`.
+
+Si tes fichiers ne sont pas ceux de la 1.00, la mise à jour le dit, en anglais, et ne change rien.
 
 ## L'image disque, pour WotS3+ Fixed
 
@@ -72,9 +84,15 @@ Regarde d'abord les [problèmes connus](https://github.com/Melankolio/WotS3-Fixe
 - **(Nouveau)** Une liste des succès dans le jeu : les 50 de Steam et 10 pour Plus, avec un message à l'écran. Les 10 de Plus n'existent pas sur Steam : le jeu les garde dans une partie inutilisée de System.dat, à côté de tes sauvegardes.
 - Le logo de Plus sur l'écran titre, pendant les chargements et dans le menu Pause.
 
-## Ce que la 1.00 corrige et ajoute (les deux versions)
+## Ce que la 1.01 corrige et ajoute (les deux versions)
 
 **(PS3)** = fonctionne de nouveau comme sur PS3.   **(Nouveau)** = n'existait pas dans le jeu d'origine.
+
+### Nouveau dans la 1.01
+
+- Chaque personnage et chaque tenue a maintenant sa propre ombre. Le jeu n'avait que deux silhouettes pour tout le monde, celles d'un homme de taille moyenne : cela se voyait surtout sur les femmes, les enfants et les personnages très grands. L'ombre d'un personnage plus petit ou plus grand que la normale est aussi à la bonne hauteur.
+- Un personnage débloqué que tu joues garde tous ses détails. Son modèle devenait plus grossier dès que la caméra était à 2,5 m.
+- Corrigé : plantage quand Windows retire un instant l'affichage pendant une vidéo.
 
 ### Son
 
@@ -139,7 +157,7 @@ Regarde d'abord les [problèmes connus](https://github.com/Melankolio/WotS3-Fixe
 
 ## Ce que contiennent les paquets
 
-Les patchs contiennent les différences avec tes propres fichiers. Ils ne servent à rien sans le jeu Steam. Quelques images retouchées sont en entier ou presque : la police, l'écran titre et des images des menus. Dans WotS3+ Fixed, le logo de Plus ainsi que les 60 images et textes japonais de la liste des succès viennent de Plus.
+Les patchs contiennent les différences avec tes propres fichiers. Ils ne servent à rien sans le jeu Steam. Quelques images retouchées sont en entier ou presque : la police, l'écran titre et des images des menus. Les silhouettes d'ombre sont tirées des modèles les plus simples du jeu (et de Plus, dans WotS3+ Fixed), et deux listes de personnages les accompagnent. Dans WotS3+ Fixed, le logo de Plus ainsi que les 60 images et textes japonais de la liste des succès viennent de Plus.
 
 Les patchs ne se lisent pas comme du texte : le dossier `changes` les décrit donc en clair, en anglais. L'installateur de WotS3+ Fixed se lit aussi : `tool/WotS3Plus.cs` sous Windows, `tool/WotS3Plus.py` sous Linux.
 

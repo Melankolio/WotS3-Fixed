@@ -176,7 +176,7 @@ In the world rotation of a camera, column 0 is the direction of the view, column
 
 The game code and the tables give the same limits on PS3 (**Read in code**). They show more on PC, because the image is sharper. In a 4K image, a character that vanishes at 30 m is still about 130 pixels high (computed).
 
-None of these limits is changed in WotS3 Fixed.
+WotS3 Fixed does not change these limits. Since 1.01, only the character you play is an exception: it always keeps its full model. See [Characters](#characters).
 
 ## Map objects
 
@@ -237,6 +237,8 @@ The character manager is at `[0x969A7C]`. Each character model has up to three l
 As an example, a common villager has a body of 2,468, 1,429 and 656 triangles, and a face of 1,364, 316 and 166. Only the full face has all its bones. One character needs about 13 draw calls. **Read in code.**
 
 **Principle of a change:** make the update use a distance of zero for the level choice and for the visibility test. Characters then keep their full model and never fade out. **Confirmed in game.**
+
+**The character you play (defect of the original).** The outfits of the hero have a single level, but an unlocked villager or story character has three, and the update treats the played character like any other. The medium model replaces the full one as soon as the camera is 2.5 m away, so nearly always. The squared distance is stored at `0x41E0AA` (head and body) and `0x41E2EA` (hands). The principle of the fix: store 0 there when the dword at `+0x04` of the character is 1, the value of the player. It is fixed in WotS3 Fixed 1.01 (**Confirmed in game**).
 
 ## Objects that can be pushed
 

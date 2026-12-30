@@ -2,7 +2,7 @@
 
 [Index](../README.md) › [Start here](README.md)
 
-Every defect of the original PC game that I know of: what the player sees, where it comes from, how it can be repaired, and whether WotS3 Fixed 1.00 repairs it. Each line is short. The linked page has the details.
+Every defect of the original PC game that I know of: what the player sees, where it comes from, how it can be repaired, and whether WotS3 Fixed repairs it. Each line is short. The linked page has the details.
 
 ## Contents
 
@@ -23,7 +23,7 @@ Every defect of the original PC game that I know of: what the player sees, where
 ## How to read the tables
 
 - **Level** tells how sure the line is: `Game` the defect was seen or heard in the running game, `Code` it was read in the program or in the data, `Assumption` it is a reasoned guess. See [the index](../README.md#before-you-start).
-- **Fixed** tells whether WotS3 Fixed 1.00 repairs it. WotS3+ Fixed contains the same repairs.
+- **Fixed** tells whether WotS3 Fixed repairs it. WotS3+ Fixed contains the same repairs. "1.01" means that the repair came with version 1.01.
 - A dash in the address column means that the cause is in the data files.
 
 ## Crashes and freezes
@@ -34,6 +34,7 @@ Every defect of the original PC game that I know of: what the player sees, where
 | Crash when the hero leaves for a battlefield | A function copies a weapon name as 64 bytes, even when the text is shorter. Near the end of a memory block it reads too far | `0x5AD770`, copy at `0x5AD796` | stop at the end of the text | Code | yes |
 | Rare crash on the title screen | A new sound is put in the list before its memory is cleared, while the main thread walks through the same list without a lock | `0x5F6760` (list first, clearing at `0x5F6794`), crash at `0x5F63CF` | put it in the list last | Code; the link with the one crash I saw is an **Assumption** | yes |
 | Crash when Windows takes the display away: screen waking up, sometimes Alt-Tab | The reset of the device fails once and is not tried again; the game then draws with freed textures. In another path two functions call each other without end | `0x7EDE22`, crash at `0x7F6054`; `0x7E89C0` and `0x7F2F10` | wait and try again for a few seconds, and stop the endless calls | Game | yes, up to about 10 seconds |
+| Rare crash during a film, seen once in the opening film | the film thread asks for the address of its texture and copies the picture without testing the answer. The answer is 0 when Direct3D refuses, for example while the display is away | `0x651E37`, `0x651E60`, `0x652583`; lock at `0x7ECE70` | drop that picture, keep the film going | Game: refusals forced on purpose | 1.01 |
 | The game closes when headphones are unplugged or Windows refuses a sound | an exception that nobody catches | `0x6515D0` | ignore the failure; the sound comes back after a restart | Game | yes |
 | The game stops at start-up when Windows has no sound output at all | same kind of failure during creation | `0x652909` | go on without sound | Code | no |
 | Possible freeze when scenes are skipped, reported for the event "The Day of the Execution" | 14 loops wait for the sound thread without a time limit. Only the last one has a way out | `0x5F7CC0` to `0x5FA012` | add a limit to each loop | Assumption: I did not reproduce the freeze | no |
@@ -99,18 +100,21 @@ Details: [Rendering](../4-picture/rendering.md), [HUD and resolution](../4-pictu
 |---|---|---|---|---|---|
 | Edges of shadows crawl when the camera moves | the grid of the shadow map follows the camera freely | `0x5FCB72`, `0x5FCC07` | fixed axis, and move by whole pixels of the map | Game | yes |
 | No shadow at all with `ShadowDetail` 3 or more | limits of 2048 pixels and 64 MB inside the engine | `0x6AE9F0`, `0x6AEDA0`, `0x6B04D5` | raise the limits | Game | yes |
+| Characters do not cast their own shadow. It shows most with women, children and very large characters | the game has only two human shadow shapes, `chara_sdw_1` and `chara_sdw_2`, with the build of an average man, for everybody and for all outfits of the hero | – | one shape for each body, made from its simplest model | Game | 1.01 |
+| The shadow of a character that is smaller or taller than normal is at the wrong height | the height of the hips is multiplied once too often by the scale of the character | `0x425D25` | leave out the second multiplication | Game | 1.01 |
 | A character flickers at the edge of the light of a lamp | the flame moves and there is a single limit | `0x58E6D0` | a margin between "on" and "off" | Game | no |
 | Lamps light up only when the hero is near | cut at 10 to 20 m | `0x58C690` | keep them on | Game | no |
 | Dark patches of ground at the foot of a lamp | four lamps at most for each piece of the map | `0x58B770` | cut the ground into smaller pieces | Game | no |
 | Light passes through walls and floors | lamps have no shadow map | – | shadow maps for lamps | Game | no |
 | Candles that give no light | no lamp in the map file | – | add one | Code | no |
 
-Details: [Shadows and lights](../4-picture/shadows-and-lights.md).
+Details: [Shadows and lights](../4-picture/shadows-and-lights.md#one-shadow-shape-for-each-character).
 
 ## Characters, bodies and scenes
 
 | Symptom | Cause | Address | Principle of the fix | Level | Fixed |
 |---|---|---|---|---|---|
+| An unlocked character that you play loses detail 2.5 m from the camera | the heroes have one level of detail, the other characters have three, and the game treats the played one like all others | `0x41E0AA`, `0x41E2EA` | count the distance as 0 for the character played | Game | 1.01 |
 | Bodies on the battlefield stand up and fall when the hero arrives | they are created standing, then killed and laid down in one call. The PS3 program has the same order | `0x624740`, `0x61B470` | lying pose first, death after | Game | no |
 | Sound of a blow when a crow pecks a body | the animation of the crow is coded as an attack | `0x44C06E`, `0x43D2EB` | no hit sound on a dead body | Game | no |
 | The large spray of blood of a death is never seen | it is created at the origin of the map and not on the body | `0x448090` | attach it to the body | Game | no |
@@ -118,7 +122,7 @@ Details: [Shadows and lights](../4-picture/shadows-and-lights.md).
 | Alt-Tab during a scene breaks it | the game stands still in the background while the voices go on | `0x40CCD9` | pause the scene properly | Game | yes |
 | One chain of the technique list of 朧月夜 is linked by one branch of three | a value in `CHU.l` | – | correct the table. Fighting is not affected | Code | no |
 
-Details: [NPCs and companions](../6-gameplay/npcs-and-companions.md), [Characters and combat](../6-gameplay/characters-and-combat.md), [Scripts: .sx](../7-scripts/scripts-sx.md).
+Details: [World and distances](../5-world/world-and-distances.md#characters), [NPCs and companions](../6-gameplay/npcs-and-companions.md), [Characters and combat](../6-gameplay/characters-and-combat.md), [Scripts: .sx](../7-scripts/scripts-sx.md).
 
 ## Controls and camera
 

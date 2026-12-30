@@ -181,7 +181,7 @@ A character is made of a body file, a head file, optional accessories and a simp
 | body | clothes, arms and legs; three levels of detail; often separate hands |
 | head | face and hair; the full level has the bones of the face, 24 for a common villager |
 | accessories | glasses, masks and similar; attached to a bone |
-| shadow model | `chara_sdw_1`, 386 triangles; six common shapes are shared by the characters |
+| shadow model | `chara_sdw_1`, 386 triangles; six common shapes are shared by the characters: 1 and 2 for all humans, 3 to 6 for animals |
 | hair | flat strips with an alpha test |
 
 `Common\Character\Model\List\ModelList.l` joins the files:
@@ -195,7 +195,11 @@ A character is made of a body file, a head file, optional accessories and a simp
 | shadows | pairs of numbers |
 | strings | file names |
 
-`ModelSet` then gives a body and a head to each character, **by position in the list**. If you insert a line in the middle, every following character changes. Add new lines at the end. `JointExtra` gives extra data on the bones, such as hair and parts of clothes that swing. See [Data tables](data-tables.md) and [Content of 侍道３plus](../8-going-further/plus-content.md).
+`ModelSet` then gives a body, a head and a shadow shape to each character, **by position in the list**. If you insert a line in the middle, every following character changes. Add new lines at the end. Each line has 8 × i16; the second is the head, the third the body, the fourth the shadow shape. The program has no limit on the number of shadow shapes.
+
+WotS3 Fixed 1.01 adds [one shadow shape for each body](../4-picture/shadows-and-lights.md#one-shadow-shape-for-each-character). The shapes and both lists are in `GL.bra`, which the game reads before `Character.bra`: a mod that replaces one of these two lists in `Character.bra` has no effect while they are there.
+
+`JointExtra` gives extra data on the bones, such as hair and parts of clothes that swing. See [Data tables](data-tables.md) and [Content of 侍道３plus](../8-going-further/plus-content.md).
 
 The distances at which the levels of detail change are in [World and distances](../5-world/world-and-distances.md#characters).
 

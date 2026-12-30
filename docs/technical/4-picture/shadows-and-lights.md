@@ -11,6 +11,7 @@ One unit is 0.1 m. A character is about 17.8 units tall.
 - [The shadow system in short](#the-shadow-system-in-short)
 - [Classes and fields](#classes-and-fields)
 - [Who casts, who receives](#who-casts-who-receives)
+- [One shadow shape for each character](#one-shadow-shape-for-each-character)
 - [The shadow map each frame](#the-shadow-map-each-frame)
 - [Resolution and the ShadowDetail setting](#resolution-and-the-shadowdetail-setting)
 - [Filter, bias and faces](#filter-bias-and-faces)
@@ -91,6 +92,24 @@ In two buildings the interior shell belongs to the `shadow_map` node, so walls r
 | `0x5FCE70` | adds a node to the non-casters |
 | `0x6BAB20`, `0x6BABF0` | attach a node to a light, or exclude it |
 | `0x5FC990` | clears the lists when the map is unloaded |
+
+## One shadow shape for each character
+
+Level: **Read in code**, **confirmed in game**. In WotS3 Fixed since 1.01.
+
+**Defect of the original.** Two human shapes, `chara_sdw_1` (legs) and `chara_sdw_2` (robe), serve for everybody: men, women, children, giants, and all outfits of the hero. Both have the build of an average man. The shadow model follows the bones of the visible one, but only with their rotation, so the proportions stay those of the shape.
+
+**Second defect.** At each image, `0x425D20` copies the height of the hips to the shadow and multiplies it by the scale of the character. That height is already the real one. The shadow of a woman (scale 0.90 to 0.96) was up to 8 cm too low, and the shadow of a tall character too high. The principle of the fix: multiply by 1 (`0x425D25`).
+
+How to build a shape that the game accepts:
+
+- **Skeleton.** Keep the nodes of `chara_sdw_2`, in the same order: the game pairs them with the bones of the character by their order, not by their name.
+- **Scale.** Divide the positions by the scale of the body in `ModelList`: the game multiplies the shadow by it.
+- **Mesh.** One block, without texture, at most 17 bones. Bones that the shadow does not have (sleeves, ribbons, toes, hair) follow the nearest bone that it has.
+- **Source.** The simplest level of the body and its usual head is enough. Another head changes the outline by 5 % at most. The outfits of the hero have only the full level, so their shapes have 3,600 to 6,700 triangles.
+- **Lists.** Add the shape to `ModelList`, and its number to the lines of `ModelSet`. See [Models and textures](../2-files/models-and-textures.md#characters).
+
+Bodies that differ only by their textures can share a shape. Outside the game, the outline of the original shape covered 45 to 89 % of the outline of the character; the new ones cover 90 to 97 %. I measured no cost, even with 23 characters near the camera.
 
 ## The shadow map each frame
 
