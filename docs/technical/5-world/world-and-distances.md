@@ -254,6 +254,8 @@ Crates, buckets, breakable doors, door curtains and other physics objects are ha
 
 Beyond 22 m the object fades, then it is no longer drawn. The double at `0x85FC30` is shared with other code: change the jump, not the constant.
 
+**Objects at the wrong place (defect of the original).** The model of an object is created at the origin of the map, then follows its physical body, but not while that body sleeps (test at `0x5C5F95`). A body that sleeps from the start leaves its model at the origin. At the castle, this puts a door and a jar in the middle of the bridge. Principle of the fix: when a body is placed (`0x5C4F22`, `0x5C5015`), let the model follow for the next 30 steps, asleep or not. With every body reported asleep on purpose, 66 models out of 66 were misplaced at the castle without the fix. With it there was one, still falling, 35 cm off. **Confirmed in game.** Repaired in WotS3 Fixed since 1.03.
+
 `Common\PhysX\DyObjList.l` lists 45 kinds of objects: a header of 4 bytes, then 98 bytes for each, starting with the name of the model. It has no distance field. Their models are in `Common\PhysX\DynamicObjects\` and have 12 to 924 triangles. An object between the camera and the hero is made transparent on purpose.
 
 ## Cost of the distance limits

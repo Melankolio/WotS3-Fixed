@@ -46,6 +46,8 @@ WotS3+ Fixed ne contient pas le jeu Plus : il en prend le contenu dans une image
 
 ## Installation
 
+Il y a aussi un [guide sur Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3867550502), en anglais : installation, mise à jour, réglages conseillés et questions courantes.
+
 1. Pars du jeu Steam, sans autre mod. Si l'autre version est installée, [retire-la](#retirer-le-correctif-ou-changer-de-version) d'abord. En cas de doute, dans Steam : clic droit sur le jeu > Propriétés > Fichiers installés > Vérifier l'intégrité des fichiers du jeu.
 2. Extrais le paquet, puis mets le dossier `WotS3_Fixed` ou `WotS3+_Fixed` dans le dossier du jeu, à côté de `WayOfTheSamurai3.exe`. Pour trouver le dossier du jeu, dans Steam : clic droit sur le jeu > Gérer > Parcourir les fichiers locaux.
 3. Pour WotS3+ Fixed seulement : mets ton image disque dans le dossier `WotS3+_Fixed`.

@@ -16,6 +16,7 @@ The game was written for a console that shows 30 frames per second. One pass of 
 - [How to make the game independent of the frame rate](#how-to-make-the-game-independent-of-the-frame-rate)
 - [PhysX](#physx)
 - [Animations](#animations)
+- [Smooth at every frame](#smooth-at-every-frame)
 - Catalogue of the places that depend on the rate
   - [Scripts and NPCs](#catalogue-scripts-and-npcs)
   - [Fighting](#catalogue-fighting)
@@ -214,11 +215,33 @@ Things that move at 30 Hz look jerky next to a smooth world. A script that moves
 
 Characters are not dynamic bodies. Each one is a kinematic capsule controller plus a dynamic capsule without gravity that pushes objects. Pushing strength between characters was the same at 30 and 120. **Confirmed in game.**
 
+**Falling bodies.** A character who falls is handed to PhysX: up to 64 of them, 11 parts each, read by the loop at `0x5DDD90`. PhysX computes 60 positions per second whatever the frame rate, and the game copies the last one as it is. Above 60 frames per second the body stands still on some frames and jumps on the others. During a fall, 47 % of the frames showed the same pose as the frame before at 120, and 66 % at 240. **Confirmed in game.** The speed and the final position are right.
+
+- Principle of the fix: right after a part has been read (`0x5DDFB4`), keep its last two poses with their time, and show the pose between them.
+- Take the time of the previous update of the game. It always lies between the two poses, so nothing is guessed. Pushed objects are already shown this way by Gamebryo (`NiPhysXTransformDest`).
+- Start again from the current pose when the body is new, was at rest, or moved too far in one step. Otherwise it slides across the map.
+
+I found no PhysX cloth: none of the 1,234 models of `Common.bra` and `Character.bra` contains any. Clothes and hair are bones, computed at every frame. **Read in code.**
+
 ## Animations
 
 `0x434000` adds the step to the clock of the character (`0x4340C4`) and passes it to the Gamebryo controller manager in seconds. Blend times are in seconds too. **Animations play at the right speed at any rate.**
 
 What goes wrong is around them: windows expressed in motion frames. `0x43B2D0` and `0x43D040` fire an event when the motion clock passes a key. The width of the test window is half a frame (`0x42F779`). With a variable step the windows must be contiguous: test "previous time < key ≤ current time". Otherwise a key can fire twice or never, and with it a sound, a hit or a change of state.
+
+**The first keys of a movement need one more rule.** A key placed at frame 0 is played as if it were at frame 1, so 1/30 s after the start. 768 of the 1,296 action keys of `MotionDatabase.l` and 234 of its 9,225 sound and effect keys are there. When a movement changes (`0x43B2E6`), the game first puts the scabbard back on the belt and the sword back in its usual hand; the first keys of the new movement then restore what it needs. At 30 frames per second both happen in the same update and nothing shows. At 120 the keys come three frames later: with the quick draw stance, the sheathed sword jumped back to the belt at each start, stop, turn or attack. Principle of the fix: in the update that starts a movement (byte `+0x45` of the movement), the window covers at least one frame of the animation. In the same series of actions, 50 jumps became 0, as in the original at 30. **Confirmed in game.**
+
+## Smooth at every frame
+
+A counter that moves only on tick frames gives the right duration, but the picture then moves 30 times per second: at 120 the same picture is shown four times. This is easy to see next to a smooth world. The principle that worked for screens, speech bubbles, mini-games and small animations:
+
+- Leave the counter alone. The duration, the first and last picture, and the moment when a button is accepted stay the same.
+- Draw with `counter + part`, where `part` is the share of the current 1/30 s already spent, from 0 to 1. Add nothing once the counter has reached its end.
+- Look at the order. If the counter moves after the drawing, add one more step on the tick frame. Otherwise the picture goes back a little 30 times per second.
+- For objects that are moved by a step of 1/30 s, such as the cut pieces of the cooking mini-games, draw them between their last two places. A very long step means that the piece was put elsewhere: do not smooth it.
+- A screen that is updated on tick frames only, such as the game over (`0x5385EC`), can be drawn on the frames in between as well, without moving its counter and without playing its sound again.
+
+WotS3 Fixed does all this since 1.03. At 30 frames per second nothing is added. **Confirmed in game.**
 
 ## Catalogue: scripts and NPCs
 
@@ -259,6 +282,7 @@ What goes wrong is around them: windows expressed in motion frames. `0x43B2D0` a
 | Contact with the ground | `0x43A727` | | P | Code |
 | Two counters of each carried sword (`+0x130`, `+0x134` of the weapon) that lose 10 per update | `0x5AC1D0`, `0x5AC220` | 4 × faster | T | Code |
 | Trail of the blade | `0x606F60`, `0x606947` | 4 × shorter | T | Code |
+| End of that trail, once its points are added 30 times per second | called at `0x609D8D` | the trail stays behind the blade | add the next point at once and let it follow the blade until its time comes | Game |
 | Enemy: length of an action | `0x5A4154`, `0x5A44F6` | nervous enemies | T | Code |
 | Enemy: random decisions | `0x5A2B54` | drawn 4 × more often | T | Code |
 | Enemy: stuck against a wall | `0x5A5085`, `0x5A518C`, `0x5A51B2`, `0x5A5327`, limit `0x5A523F` | changes its mind too early | T, and scale the limit | Code |
@@ -344,9 +368,11 @@ There are 64 controller slots, in the array at `[0x96C784]+0xFC`. The move of th
 | Subtitles, fade | `0x56ABF6`, `0x56AD24` | K | Code |
 | Images over the scene | `0x56C96D`, `0x56CB2C`, `0x56CCD4`, `0x56CE38`, applied by `0x478750` | S | Code |
 | Wipes | `0x5E0CDA`, `0x5E0CF8`, `0x5E0D36`, step `0x5E0C8C` | S | Code |
+| Fade to black: five short pauses around it, two before and three after, counted in frames. 0.17 s in all at 30, 0.04 s at 120, so the black is cut short | `0x5E0C70`, state at `+0x10` | T, for the pauses only | Game |
 | Timer of an interface element | `0x47766A`, `0x4785E2` | S | Code |
 | Repeat of a held key: 10 updates, then every 2 | `0x76F740` | T | Code |
 | Pressed button, 5 steps; leaving a menu waits for it | `0x478711`, `0x490FC0` | K | Code |
+| Pressed button, slide of its picture: a shift added at every frame, so it goes too far | `0x47813B`, `0x477D93` | shift of the frame = place to reach minus the shifts already made | Game |
 | Shop: cursor and sliding lines | `0x48DEE1`, `0x48CF7F` | K | Code |
 | Item menu | `0x519293` | T | Code |
 | Blacksmith | `0x49C133`, `0x49C1E5` | T and K | Code |
@@ -356,7 +382,7 @@ There are 64 controller slots, in the array at `[0x96C784]+0xFC`. The move of th
 | Title: menu and glow | `0x479EAA`, `0x479EFC`, `0x479F50`, `0x47A000`, `0x479B5C` | T and K | Code |
 | Name entry, blinking | `0x476571`, `0x4765A1` | K | Code |
 | Introduction of an event | `0x476D7E`, `0x476E1D` | K | Code |
-| Names and gauges above characters | `0x46F1C0`, `0x466D20`, `0x46B4E0`, `0x46EF67` | K | Code |
+| Names and gauges above characters. The icon at `0x46F1C0` moves and fades by constants: scale both, or it hardly fades | `0x46F1C0`, `0x466D20`, `0x46B4E0`, `0x46EF67` | K | Code |
 | Red trail of the life gauge, 1 pixel per frame | `0x46C038`, `0x46BF82`, `0x46BFD9` | K | Code |
 | Rotation of the accessory preview | `0x4D9DCF`, `0x4D9E18` | K | Code |
 | Sleep screen, arrows | `0x4CEF56`, `0x4CFF36` | K | Code |
@@ -373,7 +399,7 @@ There are 64 controller slots, in the array at `[0x96C784]+0xFC`. The move of th
 | Catching the blade with bare hands | `0x63C649`, `0x63A8F3`, `0x639F04`, `0x63A878`, `0x63AABB`, `0x63A09E` | T | Code |
 | Vegetables | `0x642B80` | T | Code |
 | Tuna | `0x643340`, called at `0x64517C`, `0x64518C`, `0x64519C` | T | Code |
-| Wooden beam | `0x6368C1`, `0x637070`, `0x6452DC` | T and K | Code |
+| Carrying a wooden beam (`CPartnerMissionMokko`). The code is there, but this mission is not in the game | `0x6368C1`, `0x637070`, `0x6452DC` | T and K | Code |
 
 ## What is already correct
 
@@ -387,6 +413,8 @@ One exception: **the interface has its own copy of the step** (`0x969BCC`), take
 - **Damping is not a step.** Multiplying a damping factor by `K` instead of raising it to the power `K` changes the final speed. With `K` close to 0 the movement never stops.
 - **Steps to a target.** For "turn at most N degrees", scale N. For "turn by the whole angle if it is small", do not scale.
 - **A random draw per frame** is a probability per frame. Gate it, do not scale the result.
+- **A counter that moves on ticks, with its end tested at every frame.** I made this mistake in the shops: the timer of the exit icon counts first, then the icon is hidden when the timer is at 0. On the frames where nothing was counted, 0 was still tested, and an icon without a time limit disappeared at once, three times out of four at 120. Gate the test together with the counter.
+- **Two units for one duration.** Another mistake of mine: the second speech bubble of the merchants (`0x5870FB`) had its duration in seconds × the real rate, but was counted 30 times per second. A bubble of 1 s stayed 4 s at 120. Both sides must use the content rate.
 - **Do not write `0x969A04`.** It looks unused and is also a pixel offset.
 - **The clock and the title screen.** If you leave a game through your own path, start the clock again (`[0x969A00]+0x0C = 1`). The game does it at `0x5BD74C` and `0x40C6C8`. Otherwise the next game has no physics and no blow touches. **Confirmed in game.**
 
@@ -400,7 +428,7 @@ One exception: **the interface has its own copy of the step** (`0x969BCC`), take
 
 ## Open questions
 
-- I found these places by following every use of `0x92A2D0` and of the time steps, and by reading the update functions. A counter that uses neither, in a rarely used function, may still be missing.
+- I found these places by following every use of `0x92A2D0` and of the time steps, and by reading the update functions. A second pass, for 1.03, compared the running game at 30, 120 and 240: fights, falls, menus, maps, shops, mini-games and some of the scenes. It found the cases added on this page. Not every scene was compared, so something may still be missing.
 - `CCameraInterpolationFollow` (`0x41A800`) and `CCameraDebug` seem never to be used.
 - Why the real-time mode of scenes was removed on PC is unknown.
 - `LockWindowFrameRate` below 30 was not tested.

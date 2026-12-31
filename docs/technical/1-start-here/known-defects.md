@@ -61,7 +61,7 @@ Two of the changes against the name entry crash come from [wardite](https://gith
 
 Effects that become too fast with a higher frame rate, all corrected in WotS3 Fixed: clouds and sky (`0x5500F0`, `0x54F48D`), glow of flames (`0x60924D`, `0x609279`), splashes of rain (`0x609B10`, `0x609C56`), fade of trees (`0x7B83B1`, `0x7B841C`), pushed objects (`0x5DCCFB`, `0x5DD142`), people entering the streets (`0x62E690`).
 
-Other parts of the game counted images, or moved in steps of 1/30 s, and only showed it above 30 images per second. Corrected since 1.03: falling bodies, the first actions of a movement (a sheathed sword jumped at the belt), the pauses of a fade to black, the exit icon of the shops, the second speech bubble of the merchants, and the steps of screens, speech bubbles, minigames and small animations.
+Other parts of the game counted images, or moved in steps of 1/30 s, and only showed it above 30 images per second. Corrected since 1.03: falling bodies, the first actions of a movement (a sheathed sword jumped at the belt), the pauses of a fade to black, the exit icon of the shops, the second speech bubble of the merchants, and the steps of screens, speech bubbles, minigames and small animations. The exit icon and the second speech bubble were mistakes of WotS3 Fixed itself, not of the original game: see [Traps](../3-program/engine-loop-and-timing.md#traps).
 
 Details: [Game loop and timing](../3-program/engine-loop-and-timing.md), [Shaders](../4-picture/shaders.md).
 
@@ -162,7 +162,7 @@ The original files never reach these limits.
 | Situation | Result | Address | Level |
 |---|---|---|---|
 | A file put back in a `.bra` with its old size and CRC | crash in the decompression | `0x64F992` | Game |
-| Files stored without compression | read wrongly before WotS3 Fixed 1.03; see [The trap: stored blocks](../2-files/archives-and-formats.md#the-trap-stored-blocks) | `0x64F002` | Code |
+| Files stored without compression | read wrongly before WotS3 Fixed 1.03; see [The reader of sound tracks and stored blocks](../2-files/archives-and-formats.md#the-reader-of-sound-tracks-and-stored-blocks) | `0x64F002` | Code |
 | More than 16 events or zones for one phase | the others are ignored without a message | `0x5507A0`, `0x5507E0` | Code |
 | Name of the next script longer than 64 bytes | memory is overwritten | `0x550650` | Code |
 | Too many labels for NPC scripts | memory is overwritten | `0x6196E0` | Code |

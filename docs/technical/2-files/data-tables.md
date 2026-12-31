@@ -76,7 +76,7 @@ In `Common\Skill\`. u16 n, then the records. Loaded at `0x5E1310`, parsed by `0x
 | 9, 11 | u16 | |
 | 13 | u8 × 3 | flags; the low bits of the first one say whether the technique can be evaded |
 | 16 | u16 | |
-| 18 | u8 × 6 | |
+| 18 | u8 × 6 | flags. Flag 4 of byte 21: [the camera shakes](../6-gameplay/characters-and-combat.md#camera-shake) when the blow lands |
 | 24 | u16 × 15 | pairs of limits |
 | 54 | u16 × 32 | |
 

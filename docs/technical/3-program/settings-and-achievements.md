@@ -75,6 +75,7 @@ These keys are read by the patched program only. They are in a section named `[P
 | `HudScale` | size of the HUD, in per cent |
 | `Widescreen`, `WidescreenHud` | screens wider than 16:9 (experimental) |
 | `MouseSensitivity` | speed of the mouse, in per cent |
+| `CameraShake` | camera shake in fights: 0 none, 1 reduced, 2 normal (default). Since 1.03 |
 | `SkipIntro` | skips the logos and videos |
 | `RunInBackground` | keeps running when another window is in front |
 

@@ -33,6 +33,7 @@ What I tried without success, so that nobody has to try it again, and what I sti
 | Repair only the scenes and leave the rest | speeds of quick-time events, menus, speech bubbles and guard timing remain wrong | Game |
 | Slow down **every** script counter | black screen while loading: some scripts poll several times in one frame, and the loop never ends | Game |
 | Play scenes at 30 and the game at 60 | correct, but the change is unpleasant to see | Game |
+| Let the counters of the menus move 30 times per second and stop there | the durations are right, but the same picture is shown four times at 120. See [Smooth at every frame](../3-program/engine-loop-and-timing.md#smooth-at-every-frame) | Game |
 
 See [Game loop and timing](../3-program/engine-loop-and-timing.md) for what works.
 

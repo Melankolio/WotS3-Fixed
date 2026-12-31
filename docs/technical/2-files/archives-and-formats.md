@@ -88,7 +88,14 @@ A tool that takes "packed size = unpacked size" to mean "copy the bytes as they 
 | `0x64F002` | end of the reading of a block | Code |
 | `0x64F992` | Huffman decoding loop of inflate; the place where a damaged archive crashes | Code |
 
-The reader of sound tracks loses its place after a stored block, at `0x64F002` and `0x64F018`. The original archives already hold such tracks: 27 sound tracks of scenes in `US.bra` are exposed. The result is a crash at `0x64F992`, or noise. **Confirmed in game** with the long final scene of one ending. Repaired in WotS3 Fixed since 1.03. My tools still never write new stored blocks.
+### The reader of sound tracks and stored blocks
+
+Sound tracks are read 4,096 bytes at a time, through a window of 32 KB. This reader has two defects with stored blocks:
+
+- **The window fills in the middle of a stored block.** `0x64F002` marks the block as finished before it checks. If the read stops exactly there, the next one takes sound data for the header of a new block. Result: a crash at `0x64F992`, or the end of the track is cut. 27 tracks of `US.bra` and 27 of `JP.bra` have a stored block that crosses a limit of the window, and none in `Sound.bra`.
+- **A stored block ends and others follow.** `0x64F018` always sends the window back to its start. The compressed blocks that follow copy from the window, so they copy from the wrong place: noise in the rest of the track. This must be done for the last block only, as the program already does after a compressed block.
+
+**Confirmed in game**: the crash happens in the long final scene of one ending. To check the repair, the reader of the running game was compared with zlib on every track of `US.bra` and `JP.bra` that holds a stored block, 507 and 411: all correct. With the first repair alone, 18 tracks of `US.bra`, all sound effects of scenes, were still wrong. Repaired in WotS3 Fixed since 1.03. My tools still never write new stored blocks.
 
 ## Rebuilding an archive safely
 

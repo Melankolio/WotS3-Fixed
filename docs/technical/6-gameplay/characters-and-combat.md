@@ -13,6 +13,7 @@ How the program stores a character, how a hit becomes damage, and what difficult
 - [Difficulty](#difficulty)
 - [Weapon in play](#weapon-in-play)
 - [Techniques](#techniques)
+- [Camera shake](#camera-shake)
 - [Guard, evade and Instant Kill](#guard-evade-and-instant-kill)
 - [Hits without effect](#hits-without-effect)
 - [Known defects](#known-defects)
@@ -241,6 +242,21 @@ A script command can break the weapons of a character (`0x578A70`).
 - Techniques are learned when a weapon gains a level (`0x5ADCF0`, `0x5ADE10`).
 - The eleven stances counted by the achievements are high, middle, low, one-handed, side, spear, bare hands, quick draw, ninja, two swords and two ninja swords.
 - `0x5E4C80` counts the techniques learned in a stance, `0x5E4CF0` the ones that exist.
+
+## Camera shake
+
+In a fight, the picture shakes when a strong blow of the player lands. The enemies' blows do not cause it.
+
+| Item | Where | Level |
+|---|---|---|
+| Mark of the technique | flag 4 of byte 21 of its record in `SkillData.l`, byte `+0x17` of the record in memory. 441 of the 951 techniques have it, mostly strong blows and the last blow of a combo | Code |
+| Start of the shake | `0x44862C` sets byte `+0xB6` of the fight camera (`CCameraBattle2`). It is the only place that does so | Code |
+| Strength | float `+0xB8`, 1 at the start, then × 0.9 per update (`0x4130B7`) | Code |
+| Movement | `0x412F40` moves the camera, and clears the byte at the end | Code |
+
+The eye moves by up to 3.7 units, about 37 cm. **Confirmed in game.** Leaving the byte at 0 removes the shake. Starting the strength at 0.5 halves it (1.8 units measured), with the same duration. WotS3 Fixed offers both since 1.03.
+
+The shakes written in story scenes are another mechanism (`0x441CF0`).
 
 ## Guard, evade and Instant Kill
 

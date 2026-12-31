@@ -186,6 +186,8 @@ A stack overflow and an exception thrown on purpose may leave no dump. The messa
 | `0x470BB0` (function `0x470AE0`) | crash when the name entry opens: name of the hero, or of a forged sword | the constructor of the window (`0x476160`) clears one field of its 95 tables of `0x18` bytes, not the whole tables (`0x4761D3`). The rest holds what was in memory before, so the crash depends on luck | yes | Game |
 | `0x5AD796`, `0x5AD7A1` (function `0x5AD770`) | crash when leaving for the battlefield | names are copied by blocks of 64 bytes, even when the text is shorter and ends beside an unreadable page | yes | Code |
 | `0x5F63CF` | rare crash on the title screen | a new sound is put in the shared list (`0x5F677E`, `0x5F6781`) before it is cleared (`0x5F6794`). The main thread reads the list (`0x5F63A0`) without a lock. The cause was deduced from the code | yes | Code |
+| `0x5F63CF`, by another path | same crash, mostly around the title screen | the table of the sounds being played starts empty and doubles when it is full. At the 33rd sound the loading thread frees the old table before it writes the address of the new one (`0x5F6760`), and the main thread may read the freed one | yes, since 1.03 | Game: provoked on purpose |
+| `0x64F992` | crash in a scene, among them the long final scene of one ending | the reader of sound tracks loses its place after a [stored block](../2-files/archives-and-formats.md#the-reader-of-sound-tracks-and-stored-blocks) | yes, since 1.03 | Game |
 | `0x7F6054` | crash after Alt+Tab or a sleeping screen | [lost device](#losing-the-device) | yes | Game |
 | `0x7F2F10`, `0x7E89DC` | stack overflow, same moment | [lost device](#losing-the-device) | yes | Game |
 | memcpy in `msvcr90.dll`, called from `0x651D40` | rare crash during a film | [lost device](#losing-the-device), film texture | yes, since 1.01 | Game |
@@ -243,6 +245,8 @@ The Steam overlay costs 250 to 580 extra draw calls per frame while it is visibl
 | Crash of the name entry | `0x4761D3` | clear all the tables | fixed | Game |
 | Crash when leaving for the battlefield | `0x5AD770` | copy up to the end of the text | fixed | Code |
 | Rare crash on the title screen | `0x5F677E` | clear the sound first, insert it last | fixed | Code |
+| Same crash, by another path | `0x5F6760` | make room for 1,024 sounds at once, so that the table never moves | fixed in 1.03 | Game |
+| Crash or noise in some scenes | `0x64F002`, `0x64F018` | finish a stored block only when nothing is left of it | fixed in 1.03 | Game |
 | Possible freeze in sound waits | `0x5F7CC0` to `0x5FA012` | give each wait a limit | not fixed | Assumption |
 | Display material lost at each change of resolution | `0x60AB72` | keep the one already in place | fixed | Code |
 | One processor core always at 100 % | `0x40D5B0` | sleep while more than 3 ms remain | fixed | Game |
