@@ -23,7 +23,7 @@ Every defect of the original PC game that I know of: what the player sees, where
 ## How to read the tables
 
 - **Level** tells how sure the line is: `Game` the defect was seen or heard in the running game, `Code` it was read in the program or in the data, `Assumption` it is a reasoned guess. See [the index](../README.md#before-you-start).
-- **Fixed** tells whether WotS3 Fixed repairs it. WotS3+ Fixed contains the same repairs. "1.01" means that the repair came with version 1.01.
+- **Fixed** tells whether WotS3 Fixed repairs it. WotS3+ Fixed contains the same repairs. "1.01" or "1.03" means that the repair came with that version.
 - A dash in the address column means that the cause is in the data files.
 
 ## Crashes and freezes
@@ -33,6 +33,8 @@ Every defect of the original PC game that I know of: what the player sees, where
 | Crash when entering a name for a new game | The window has 95 font pages with a table of `0x18` bytes each. The constructor clears only the first field, so drawing can use a page that never existed. The crash depends on what was in memory before | cleared at `0x4761D3`, read at `0x470AE0`, called from `0x470BB0` | clear the tables completely | Game | yes |
 | Crash when the hero leaves for a battlefield | A function copies a weapon name as 64 bytes, even when the text is shorter. Near the end of a memory block it reads too far | `0x5AD770`, copy at `0x5AD796` | stop at the end of the text | Code | yes |
 | Rare crash on the title screen | A new sound is put in the list before its memory is cleared, while the main thread walks through the same list without a lock | `0x5F6760` (list first, clearing at `0x5F6794`), crash at `0x5F63CF` | put it in the list last | Code; the link with the one crash I saw is an **Assumption** | yes |
+| Same crash, mostly around the title screen, by another path | The table of the sounds being played starts empty and doubles when it is full. At the 33rd sound the loading thread frees the old table before it writes the address of the new one, and the main thread may read the freed one | `0x5F6760`, crash at `0x5F63CF` | make room for 1,024 sounds with the first one: the table never moves again | Game: provoked on purpose | 1.03 |
+| Crash or loud noise in some scenes, among them the long final scene of one ending | Some sound tracks of the scenes hold a piece stored without compression. The reader loses its place after such a piece | `0x64F002`, `0x64F018`, crash at `0x64F992` | keep the right place in the file | Game | 1.03 |
 | Crash when Windows takes the display away: screen waking up, sometimes Alt-Tab | The reset of the device fails once and is not tried again; the game then draws with freed textures. In another path two functions call each other without end | `0x7EDE22`, crash at `0x7F6054`; `0x7E89C0` and `0x7F2F10` | wait and try again for a few seconds, and stop the endless calls | Game | yes, up to about 10 seconds |
 | Rare crash during a film, seen once in the opening film | the film thread asks for the address of its texture and copies the picture without testing the answer. The answer is 0 when Direct3D refuses, for example while the display is away | `0x651E37`, `0x651E60`, `0x652583`; lock at `0x7ECE70` | drop that picture, keep the film going | Game: refusals forced on purpose | 1.01 |
 | The game closes when headphones are unplugged or Windows refuses a sound | an exception that nobody catches | `0x6515D0` | ignore the failure; the sound comes back after a restart | Game | yes |
@@ -58,6 +60,8 @@ Two of the changes against the name entry crash come from [wardite](https://gith
 | The real frame rate drifts after hours at a high rate | time kept in a 32-bit float | `0x66B990` | keep the dates as 64-bit integers | Assumption: computed, not measured | yes |
 
 Effects that become too fast with a higher frame rate, all corrected in WotS3 Fixed: clouds and sky (`0x5500F0`, `0x54F48D`), glow of flames (`0x60924D`, `0x609279`), splashes of rain (`0x609B10`, `0x609C56`), fade of trees (`0x7B83B1`, `0x7B841C`), pushed objects (`0x5DCCFB`, `0x5DD142`), people entering the streets (`0x62E690`).
+
+Other parts of the game counted images, or moved in steps of 1/30 s, and only showed it above 30 images per second. Corrected since 1.03: falling bodies, the first actions of a movement (a sheathed sword jumped at the belt), the pauses of a fade to black, the exit icon of the shops, the second speech bubble of the merchants, and the steps of screens, speech bubbles, minigames and small animations.
 
 Details: [Game loop and timing](../3-program/engine-loop-and-timing.md), [Shaders](../4-picture/shaders.md).
 
@@ -115,6 +119,7 @@ Details: [Shadows and lights](../4-picture/shadows-and-lights.md#one-shadow-shap
 | Symptom | Cause | Address | Principle of the fix | Level | Fixed |
 |---|---|---|---|---|---|
 | An unlocked character that you play loses detail 2.5 m from the camera | the heroes have one level of detail, the other characters have three, and the game treats the played one like all others | `0x41E0AA`, `0x41E2EA` | count the distance as 0 for the character played | Game | 1.01 |
+| Some objects that can be pushed are drawn at the origin of the map until someone touches them, for example a door and a jar on the castle bridge | the picture follows the physical body, and a sleeping body has not given its place yet | `0x5C4F22`, `0x5C5015`, `0x5C5F95` | draw the object where the game placed it while its body sleeps | Game | 1.03 |
 | Bodies on the battlefield stand up and fall when the hero arrives | they are created standing, then killed and laid down in one call. The PS3 program has the same order | `0x624740`, `0x61B470` | lying pose first, death after | Game | no |
 | Sound of a blow when a crow pecks a body | the animation of the crow is coded as an attack | `0x44C06E`, `0x43D2EB` | no hit sound on a dead body | Game | no |
 | The large spray of blood of a death is never seen | it is created at the origin of the map and not on the body | `0x448090` | attach it to the body | Game | no |
@@ -157,7 +162,7 @@ The original files never reach these limits.
 | Situation | Result | Address | Level |
 |---|---|---|---|
 | A file put back in a `.bra` with its old size and CRC | crash in the decompression | `0x64F992` | Game |
-| Files stored without compression | read wrongly; see [The trap: stored blocks](../2-files/archives-and-formats.md#the-trap-stored-blocks) | `0x64F002` | Code |
+| Files stored without compression | read wrongly before WotS3 Fixed 1.03; see [The trap: stored blocks](../2-files/archives-and-formats.md#the-trap-stored-blocks) | `0x64F002` | Code |
 | More than 16 events or zones for one phase | the others are ignored without a message | `0x5507A0`, `0x5507E0` | Code |
 | Name of the next script longer than 64 bytes | memory is overwritten | `0x550650` | Code |
 | Too many labels for NPC scripts | memory is overwritten | `0x6196E0` | Code |

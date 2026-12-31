@@ -17,21 +17,23 @@ Zwei Versionen zur Auswahl. Beide beheben die Fehler der PC-Version, stellen wie
 | **Was es ist** | Das Originalspiel, repariert. Geschichte, Inhalt und Stimmung bleiben unverändert. | Alles aus WotS3 Fixed und dazu [die Inhalte von Plus](#die-inhalte-von-plus-nur-wots3-fixed), ins Deutsche, Englische und Französische übersetzt. |
 | **Was du brauchst** | Das Steam-Spiel | Das Steam-Spiel und [dein eigenes Disc-Abbild von Plus](#das-disc-abbild-für-wots3-fixed) |
 | **Freier Speicher** | 500 MB | 2,5 GB |
-| **Version** | 1.01 | 1.02 |
-| **Download** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.02/WotS3%2B_Fixed_1.02_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.02/WotS3%2B_Fixed_1.02_linux64.zip) |
-| **Kleines Update von der vorherigen Version** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_update_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.01/WotS3_Fixed_1.01_update_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.02/WotS3%2B_Fixed_1.02_update_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.02/WotS3%2B_Fixed_1.02_update_linux64.zip) |
+| **Version** | 1.03 | 1.03 |
+| **Download** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.03/WotS3_Fixed_1.03_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.03/WotS3_Fixed_1.03_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.03/WotS3%2B_Fixed_1.03_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.03/WotS3%2B_Fixed_1.03_linux64.zip) |
+| **Kleines Update von der vorherigen Version** | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.03/WotS3_Fixed_1.03_update_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-1.03/WotS3_Fixed_1.03_update_linux64.zip) | [Windows](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.03/WotS3%2B_Fixed_1.03_update_win64.zip)<br>[Linux und Steam Deck (experimentell)](https://github.com/Melankolio/WotS3-Fixed/releases/download/fixed-plus-1.03/WotS3%2B_Fixed_1.03_update_linux64.zip) |
 
 Alle Pakete brauchen einen 64-Bit-PC. Installiere immer nur eine der beiden Versionen.
 
-## Neu in 1.02 (WotS3+ Fixed) und Update
+## Neu in 1.03 und Update
 
-In WotS3+ Fixed 1.02 vergisst dich Osei, Itsuse oder die Prinzessin, die bei dir wohnt, im New Game+ nicht mehr: Sie fragte, was sie dort tue, und wollte dir nicht mehr folgen. Ein bereits betroffener Spielstand wird beim Laden repariert.
+1.03 behebt in beiden Versionen einen seltenen Absturz sowie den Absturz oder das laute Rauschen einiger Szenen, bietet eine Einstellung für das Kamerawackeln im Kampf und lässt fallende Körper, Bildschirme und kleine Animationen über 30 Bildern pro Sekunde richtig laufen.
 
-WotS3 Fixed bleibt bei 1.01: Dort gab es diesen Fehler nicht. 1.01 gab in beiden Versionen jeder Figur und jeder Kleidung ihren eigenen Schatten, ließ freigeschalteten Figuren, die du spielst, alle Details und behob einen seltenen Absturz während der Videos (**[Vergleichsbilder, 1.00 und 1.01](https://imgur.com/a/wots3-wots3-fixed-v1-00-vs-v1-01-3TPuIvj)**).
+In WotS3+ Fixed 1.03 lassen sich die geheimen Kostüme der Begleiterinnen auch für deine Figur freischalten: Aktiviere das Kostüm in den geheimen Einstellungen und besiege die Begleiterin mit der stumpfen Seite der Klinge, während sie es trägt.
 
-Wenn du die Version direkt davor hast (WotS3+ Fixed 1.01 oder WotS3 Fixed 1.00), reicht das kleine Update. Für WotS3+ Fixed brauchst du das Disc-Abbild nicht mehr. Spielstände und Einstellungen bleiben erhalten.
+Davor reparierte 1.02 das Gedächtnis der Ehefrau im New Game+ (nur WotS3+ Fixed), und 1.01 gab jeder Figur ihren eigenen Schatten (**[Vergleichsbilder, 1.00 und 1.01](https://imgur.com/a/wots3-wots3-fixed-v1-00-vs-v1-01-3TPuIvj)**).
 
-Mit WotS3+ Fixed 1.00 installierst du zuerst [das Update 1.01](https://github.com/Melankolio/WotS3-Fixed/releases/tag/fixed-plus-1.01) und dann das Update 1.02.
+Wenn du die Version direkt davor hast (WotS3+ Fixed 1.02 oder WotS3 Fixed 1.01), reicht das kleine Update. Für WotS3+ Fixed brauchst du das Disc-Abbild nicht mehr. Spielstände und Einstellungen bleiben erhalten.
+
+Mit einer älteren Version installierst du die fehlenden Updates der Reihe nach: WotS3 Fixed [1.01](https://github.com/Melankolio/WotS3-Fixed/releases/tag/fixed-1.01), WotS3+ Fixed [1.01](https://github.com/Melankolio/WotS3-Fixed/releases/tag/fixed-plus-1.01) und [1.02](https://github.com/Melankolio/WotS3-Fixed/releases/tag/fixed-plus-1.02).
 
 1. Entpacke das Update und lege den Ordner `WotS3_Fixed_Update` oder `WotS3+_Fixed_Update` in den Spielordner, neben `WayOfTheSamurai3.exe`. Lass den Ordner des Patches, wo er ist.
 2. Beende das Spiel. Unter Windows doppelklickst du in diesem Ordner auf `Update.bat`. Unter Linux öffnest du ein Terminal in diesem Ordner und gibst `bash Update.sh` ein.
@@ -89,9 +91,18 @@ Sieh zuerst bei den [bekannten Problemen](https://github.com/Melankolio/WotS3-Fi
 - **(Neu)** Eine Liste der Erfolge im Spiel: die 50 von Steam und 10 für Plus, mit einer Meldung auf dem Bildschirm. Die 10 für Plus gibt es nicht auf Steam: Das Spiel speichert sie in einem ungenutzten Teil von System.dat, neben deinen Spielständen.
 - Das Logo von Plus auf dem Titelbildschirm, beim Laden und im Pausemenü.
 
-## Was 1.01 behebt und hinzufügt (beide Versionen)
+## Was 1.03 behebt und hinzufügt (beide Versionen)
 
 **(PS3)** = funktioniert wieder wie auf der PS3.   **(Neu)** = gab es im Originalspiel nicht.
+
+### Neu in 1.03
+
+- Seltener Absturz, meist bei der Rückkehr zum Titelbild.
+- Behoben: Absturz oder lautes Rauschen in einigen Szenen, darunter die lange Schlussszene eines der Enden.
+- **(Neu)** Kamerawackeln im Kampf: Ohne, Reduziert oder Normal (Einstellungen > Kamera). Standard ist Normal, wie bisher.
+- Über 30 Bildern pro Sekunde: Fallende Körper ruckeln nicht mehr, das Schwert in der Scheide springt nicht mehr am Gürtel, Abblenden dauern so lange wie vorgesehen, und das Symbol zum Verlassen der Läden verschwindet nicht mehr.
+- Über 30 Bildern pro Sekunde: Bildschirme, Sprechblasen, Minispiele und kleine Animationen laufen flüssig, statt sich nur 30-mal pro Sekunde zu bewegen.
+- Einige verschiebbare Gegenstände wurden weit weg von ihrem Platz gezeichnet, solange niemand sie berührte.
 
 ### Neu in 1.01
 

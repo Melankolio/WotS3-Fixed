@@ -123,7 +123,8 @@ How companions work is described in [NPCs and companions](../6-gameplay/npcs-and
 
 - Two hero outfits: `sjk29`, and `os_sjk1`, a heroine with her own voice group (`0x20`). The group comes from the head record of `ModelList`; no script names it. They come with 1,700 and 3,500 points.
 - Five hidden outfits for women. Each is opened by reaching an ending while the woman follows the hero, and is then chosen in a menu of secret settings when a game starts.
-- The hidden outfit is not another character. When the character is created, the program swaps the number of the model set for another one.
+- The hidden outfit is not another character. When the character is created, the program swaps the number of the model set for another one: `0x13` becomes `0xBB` (Osei), `0x14` `0xBE` (Shizuru), `0x0E` `0xBA` (Itsuse), `0x11` `0xB9` (Araragi), `0x18` `0xBC` (Sensei). The hero is left out: a costume picked for the hero is shown as it is.
+- These outfits can also be unlocked for the hero, like the other costumes: defeat the woman with the blunt edge while she wears it. The program records the costume with `0x435C70`. WotS3+ Fixed gives the outfit really worn since 1.03; before, it always recorded the usual one. **Confirmed in game** for Osei; the other four use the same table.
 - In one execution scene the outfit of Osei is part of a separate object. 侍道３plus has a second object for it, but the name test there is incomplete. The PC program loads this object at `0x586102` and compares names at `0x583ACA`.
 
 ## Rewards

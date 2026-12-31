@@ -99,7 +99,7 @@ These points are often reported as bugs of the PC version. They come from the or
 | Question | What I know | Level |
 |---|---|---|
 | Why can the game freeze during the event "The Day of the Execution" when scenes are skipped? | The sound code has 14 loops that wait for another thread without a time limit (between `0x5F7CC0` and `0x5FA012`). Only the last one has a way out, written by the developers. A sound request that never ends would freeze the game for ever. I have not reproduced the freeze | Assumption |
-| Is the rare crash at `0x5F63CF` really explained? | `0x5F6760` adds a new sound to a list before clearing its memory, while the main thread reads the same list without a lock. The fault is certain in the code; the link with the only crash I saw is a deduction | Assumption |
+| Is the rare crash at `0x5F63CF` really explained? | `0x5F6760` adds a new sound to a list before clearing its memory, while the main thread reads the same list without a lock. The fault is certain in the code; the link with the only crash I saw is a deduction. A second path to the same crash was found later and provoked on purpose: see [Crashes and freezes](../1-start-here/known-defects.md#crashes-and-freezes). Both are repaired since 1.03 | Assumption for the first path, Game for the second |
 | Does the game leak memory? | About 5 to 10 MB more after each "return to title, then new game", measured over 20 cycles on a modified program. The original was not measured | Assumption |
 | What happens when PhysX cannot start? | The start function reports a failure and its caller tests it (`0x5C4C4A`). I did not follow the rest | Code |
 | What do the two header fields I call "ignored" in a `.bra` mean? | The PC program does not read them | Code |

@@ -88,7 +88,7 @@ A tool that takes "packed size = unpacked size" to mean "copy the bytes as they 
 | `0x64F002` | end of the reading of a block | Code |
 | `0x64F992` | Huffman decoding loop of inflate; the place where a damaged archive crashes | Code |
 
-The reader may believe that a stored block is finished too early near `0x64F002`. I have not reproduced the fault, since my tools never write new stored blocks. Level: **Assumption**.
+The reader of sound tracks loses its place after a stored block, at `0x64F002` and `0x64F018`. The original archives already hold such tracks: 27 sound tracks of scenes in `US.bra` are exposed. The result is a crash at `0x64F992`, or noise. **Confirmed in game** with the long final scene of one ending. Repaired in WotS3 Fixed since 1.03. My tools still never write new stored blocks.
 
 ## Rebuilding an archive safely
 

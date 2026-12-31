@@ -15,6 +15,14 @@ body:
     attributes:
       label: The file you downloaded
       options:
+        - WotS3+_Fixed_1.03_win64.zip
+        - WotS3+_Fixed_1.03_linux64.zip
+        - WotS3+_Fixed_1.03_update_win64.zip
+        - WotS3+_Fixed_1.03_update_linux64.zip
+        - WotS3_Fixed_1.03_win64.zip
+        - WotS3_Fixed_1.03_linux64.zip
+        - WotS3_Fixed_1.03_update_win64.zip
+        - WotS3_Fixed_1.03_update_linux64.zip
         - WotS3+_Fixed_1.02_win64.zip
         - WotS3+_Fixed_1.02_linux64.zip
         - WotS3+_Fixed_1.02_update_win64.zip
@@ -39,7 +47,7 @@ body:
       label: When does it go wrong?
       options:
         - During the installation
-        - During the update from 1.00 to 1.01
+        - During an update
         - The game does not start after the installation
         - During the removal
     validations:
