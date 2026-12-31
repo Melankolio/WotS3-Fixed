@@ -97,12 +97,12 @@ Look at the [known problems](https://github.com/Melankolio/WotS3-Fixed/issues/1)
 
 ### New in 1.03
 
-- Rare crash, mostly when going back to the title screen.
-- Fixed: crash or loud noise in some scenes, among them the long final scene of one ending.
-- **(New)** Camera shake in fights: None, Reduced or Normal (Settings > Camera). Normal by default, as before.
-- Above 30 frames per second: falling bodies no longer move in jerks, the sheathed sword no longer jumps at the belt, fades to black last as long as they should, and the exit icon of the shops no longer disappears.
-- Above 30 frames per second: screens, speech bubbles, minigames and small animations are smooth, instead of moving 30 times per second.
-- Some objects that can be pushed were drawn far from their place until someone touched them.
+- Fixed: rare crash while the game was loading its sounds, mostly when going back to the title screen.
+- Some scenes crashed or made a loud noise, because the game lost its place in their sound file. The long final scene of one ending was one of them. They now play normally.
+- **(New)** Camera shake in fights: the picture shakes when your strong blows land. Choose None, Reduced or Normal (Settings > Camera). Normal by default, as before.
+- Above 30 frames per second, some things still followed the original pace. Now: bodies fall smoothly instead of in jerks; the sheathed sword no longer jumps at the belt when you change movement; the black screen between two places is no longer cut short; in the shops, the exit icon no longer vanishes and the merchant's second line no longer stays too long.
+- Some menus, speech bubbles, minigames and small animations moved only 30 times per second, whatever your setting. They now move at your frame rate, with the same duration.
+- At the castle, a door and a jar could appear in the middle of the bridge. They are now drawn in their own place, like the other objects you can push.
 
 ### New in 1.01
 

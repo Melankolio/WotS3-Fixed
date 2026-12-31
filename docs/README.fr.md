@@ -97,12 +97,12 @@ Regarde d'abord les [problèmes connus](https://github.com/Melankolio/WotS3-Fixe
 
 ### Nouveau dans la 1.03
 
-- Corrigé : plantage rare, surtout au retour à l'écran titre.
-- Corrigé : plantage ou bruit fort dans certaines scènes, dont la longue scène finale d'une des fins.
-- **(Nouveau)** Secousse de la caméra en combat : Sans, Réduite ou Normale (Paramètres > Caméra). Normale par défaut, comme avant.
-- Au-dessus de 30 images par seconde : les corps ne tombent plus par à-coups, le sabre au fourreau ne saute plus à la ceinture, les fondus au noir durent le temps prévu et l'icône de sortie des boutiques ne disparaît plus.
-- Au-dessus de 30 images par seconde : les écrans, les bulles, les mini-jeux et les petites animations sont fluides, au lieu d'avancer 30 fois par seconde.
-- Certains objets que l'on peut pousser étaient dessinés loin de leur place tant que personne ne les touchait.
+- Corrigé : plantage rare pendant que le jeu chargeait ses sons, surtout au retour à l'écran titre.
+- Certaines scènes plantaient ou faisaient un bruit fort, parce que le jeu se perdait dans leur fichier son. La longue scène finale d'une des fins en faisait partie. Elles se jouent maintenant normalement.
+- **(Nouveau)** Secousse de la caméra en combat : l'image tremble quand tes coups forts touchent. Choisis Sans, Réduite ou Normale (Paramètres > Caméra). Normale par défaut, comme avant.
+- Au-dessus de 30 images par seconde, certaines choses suivaient encore le rythme d'origine. Maintenant : les corps tombent sans à-coups ; le sabre au fourreau ne saute plus à la ceinture quand tu changes de mouvement ; l'écran noir entre deux lieux n'est plus écourté ; dans les boutiques, l'icône de sortie ne disparaît plus et la deuxième réplique du marchand ne reste plus trop longtemps.
+- Certains menus, bulles, mini-jeux et petites animations n'avançaient que 30 fois par seconde, quel que soit ton réglage. Ils suivent maintenant ta cadence, avec la même durée.
+- Au château, une porte et une jarre pouvaient apparaître au milieu du pont. Elles sont maintenant affichées à leur place, comme les autres objets qu'on peut pousser.
 
 ### Nouveau dans la 1.01
 

@@ -97,12 +97,12 @@ Sieh zuerst bei den [bekannten Problemen](https://github.com/Melankolio/WotS3-Fi
 
 ### Neu in 1.03
 
-- Seltener Absturz, meist bei der Rückkehr zum Titelbild.
-- Behoben: Absturz oder lautes Rauschen in einigen Szenen, darunter die lange Schlussszene eines der Enden.
-- **(Neu)** Kamerawackeln im Kampf: Ohne, Reduziert oder Normal (Einstellungen > Kamera). Standard ist Normal, wie bisher.
-- Über 30 Bildern pro Sekunde: Fallende Körper ruckeln nicht mehr, das Schwert in der Scheide springt nicht mehr am Gürtel, Abblenden dauern so lange wie vorgesehen, und das Symbol zum Verlassen der Läden verschwindet nicht mehr.
-- Über 30 Bildern pro Sekunde: Bildschirme, Sprechblasen, Minispiele und kleine Animationen laufen flüssig, statt sich nur 30-mal pro Sekunde zu bewegen.
-- Einige verschiebbare Gegenstände wurden weit weg von ihrem Platz gezeichnet, solange niemand sie berührte.
+- Seltener Absturz, während das Spiel seine Klänge lud, meist bei der Rückkehr zum Titelbildschirm.
+- Einige Szenen stürzten ab oder machten ein lautes Geräusch, weil das Spiel in ihrer Tondatei die Stelle verlor. Die lange Schlussszene eines der Enden gehörte dazu. Sie laufen jetzt normal.
+- **(Neu)** Kamerawackeln im Kampf: Das Bild wackelt, wenn deine starken Hiebe treffen. Wähle Ohne, Reduziert oder Normal (Einstellungen > Kamera). Standard ist Normal, wie bisher.
+- Über 30 Bildern pro Sekunde folgten einige Dinge noch dem ursprünglichen Takt. Jetzt gilt: Körper fallen flüssig statt ruckartig; das Schwert in der Scheide springt beim Wechsel der Bewegung nicht mehr am Gürtel; der schwarze Bildschirm zwischen zwei Orten wird nicht mehr verkürzt; in den Läden verschwindet das Symbol zum Verlassen nicht mehr, und der zweite Satz des Händlers bleibt nicht mehr zu lange stehen.
+- Einige Menüs, Sprechblasen, Minispiele und kleine Animationen bewegten sich nur 30-mal pro Sekunde, egal was eingestellt war. Sie folgen jetzt deiner Bildrate, bei gleicher Dauer.
+- Am Schloss konnten eine Tür und ein Krug mitten auf der Brücke erscheinen. Sie werden jetzt an ihrem Platz gezeigt, wie die anderen Gegenstände, die man schieben kann.
 
 ### Neu in 1.01
 
